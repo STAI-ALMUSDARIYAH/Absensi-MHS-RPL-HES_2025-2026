@@ -3,825 +3,2475 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Absensi Mahasiswa - STAI Al Musdariyah</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>SIABSEN — STAI Al Musdariyah</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --pr:#8B1A2B;--pd:#5C1018;--pl:#A52540;
-  --sc:#D4AF37;--sl:#E8C840;
-  --bg:#FDF6F7;--cd:#fff;
-  --tx:#2D1B1E;--t2:#5C3D42;--t3:#8B6B70;--bd:#E8D0D4;
-  --ok:#2D8B55;--wn:#D4A017;--er:#C0392B;--in:#2980B9;--pp:#7B2D8B;
-  --sh:0 4px 24px rgba(139,26,43,.06);--s2:0 12px 48px rgba(139,26,43,.12);
-  --rd:16px;--r2:12px;
-  --gd:linear-gradient(135deg,var(--pd),var(--pr),var(--pl))
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ruby:       #8B1A2B;
+  --ruby-dark:  #5C0F1A;
+  --ruby-deep:  #3D0A11;
+  --ruby-mid:   #A52035;
+  --ruby-light: #C43348;
+  --ruby-soft:  #F5E6E8;
+  --ruby-pale:  #FDF0F2;
+
+  --gold:       #C9A84C;
+  --gold-light: #E2C47A;
+  --gold-pale:  #FBF5E6;
+
+  --ink:        #1A0A0D;
+  --ink-mid:    #4A2030;
+  --ink-soft:   #7A5060;
+  --ink-pale:   #B08090;
+
+  --surface:    #FFFFFF;
+  --surface-2:  #FDF8F9;
+  --surface-3:  #F7EEF0;
+  --border:     #EDD8DC;
+  --border-2:   #E0C5CA;
+
+  --ok:   #1E7E4A;
+  --ok-bg:#E6F5ED;
+  --wn:   #B07A00;
+  --wn-bg:#FFF7E0;
+  --er:   #C0392B;
+  --er-bg:#FDECEA;
+  --in:   #1A5FA8;
+  --in-bg:#E8F0FB;
+  --pp:   #6B21A8;
+  --pp-bg:#F3E8FF;
+
+  --shadow-sm:  0 1px 3px rgba(92,15,26,.06), 0 1px 2px rgba(92,15,26,.04);
+  --shadow-md:  0 4px 16px rgba(92,15,26,.08), 0 2px 6px rgba(92,15,26,.05);
+  --shadow-lg:  0 12px 40px rgba(92,15,26,.12), 0 4px 16px rgba(92,15,26,.06);
+  --shadow-xl:  0 24px 64px rgba(92,15,26,.16), 0 8px 24px rgba(92,15,26,.08);
+
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --radius-full:9999px;
+
+  --grad-main:  linear-gradient(135deg, var(--ruby-deep) 0%, var(--ruby) 50%, var(--ruby-mid) 100%);
+  --grad-gold:  linear-gradient(135deg, #B8902A 0%, var(--gold) 50%, var(--gold-light) 100%);
+  --grad-card:  linear-gradient(135deg, rgba(139,26,43,.03) 0%, rgba(139,26,43,.01) 100%);
 }
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.7}
 
-/* ====== SCROLLBAR ====== */
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:#f1e4e6}
-::-webkit-scrollbar-thumb{background:var(--pr);border-radius:3px}
-
-/* ====== LOGIN ====== */
-.lp{min-height:100vh;display:flex;align-items:center;justify-content:center;
-  background:var(--gd);padding:20px;position:relative;overflow:hidden}
-.lp::before{content:'';position:absolute;width:600px;height:600px;background:rgba(212,175,55,.06);
-  border-radius:50%;top:-200px;right:-200px}
-.lp::after{content:'';position:absolute;width:400px;height:400px;background:rgba(255,255,255,.03);
-  border-radius:50%;bottom:-150px;left:-100px}
-
-.lcard{background:#fff;border-radius:20px;max-width:460px;width:100%;
-  box-shadow:var(--s2);animation:popIn .6s cubic-bezier(.175,.885,.32,1.275);
-  position:relative;z-index:1;overflow:hidden}
-@keyframes popIn{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
-
-.lhead{background:var(--gd);color:#fff;padding:32px 24px;text-align:center;position:relative}
-.lhead::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:30px;
-  background:#fff;border-radius:20px 20px 0 0}
-.lhead .logo{width:78px;height:78px;border-radius:50%;border:3px solid var(--sc);
-  margin:0 auto 14px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
-  display:flex;align-items:center;justify-content:center;font-size:30px}
-.lhead h1{font-size:1.05em;font-weight:800;letter-spacing:.5px;margin-bottom:3px}
-.lhead h2{font-size:.78em;font-weight:400;opacity:.85}
-.lhead .sub{font-size:.68em;opacity:.65;margin-top:3px}
-
-.lbody{padding:14px 24px 24px}
-
-.ltabs{display:flex;gap:4px;margin-bottom:20px;background:#FDF0F2;border-radius:var(--r2);padding:4px}
-.ltab{flex:1;padding:10px 6px;text-align:center;border:none;background:transparent;
-  cursor:pointer;border-radius:10px;font-size:.78em;font-weight:600;transition:all .3s;color:var(--t3)}
-.ltab:hover{background:rgba(139,26,43,.06)}
-.ltab.on{background:var(--pr);color:#fff;box-shadow:0 4px 16px rgba(139,26,43,.25)}
-.ltab .ri{display:block;font-size:1.2em;margin-bottom:2px}
-
-.lerr{background:#FDEAEA;color:#8B1A2B;padding:10px 14px;border-radius:var(--r2);
-  font-size:.83em;margin-bottom:14px;display:none;border-left:4px solid var(--er)}
-.lerr.show{display:block;animation:shake .4s ease}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-
-.lfoot{text-align:center;padding:14px;font-size:.72em;color:var(--t3);border-top:1px solid var(--bd);background:#FDFAFB}
-
-/* ====== FORMS ====== */
-.fg{margin-bottom:16px}
-.fg label{display:block;margin-bottom:5px;font-weight:600;font-size:.84em;color:var(--t2)}
-.req{color:var(--er)}
-.fc{width:100%;padding:12px 16px;border:2px solid var(--bd);border-radius:var(--r2);
-  font-size:.93em;transition:all .3s;background:#fff;color:var(--tx);font-family:'Inter',sans-serif}
-.fc:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 4px rgba(139,26,43,.08)}
-.fc::placeholder{color:#B89DA0}
-select.fc{cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238B6B70' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-
-/* ====== BUTTONS ====== */
-.btn{padding:12px 24px;border:none;border-radius:var(--r2);cursor:pointer;
-  font-size:.86em;font-weight:700;transition:all .3s;display:inline-flex;
-  align-items:center;gap:8px;justify-content:center;font-family:'Inter',sans-serif;
-  text-transform:uppercase;letter-spacing:.5px}
-.btn-bk{width:100%}.btn-lg{padding:15px 24px;font-size:.95em}
-.btn-pr{background:var(--gd);color:#fff;box-shadow:0 6px 20px rgba(139,26,43,.25)}
-.btn-pr:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(139,26,43,.35)}
-.btn-ok{background:linear-gradient(135deg,var(--ok),#34A65F);color:#fff;box-shadow:0 4px 16px rgba(45,139,85,.25)}
-.btn-ok:hover{transform:translateY(-2px)}
-.btn-er{background:linear-gradient(135deg,var(--er),#E74C3C);color:#fff}
-.btn-in{background:linear-gradient(135deg,var(--in),#3498DB);color:#fff}
-.btn-wn{background:linear-gradient(135deg,var(--wn),#F1C40F);color:#2D1B1E}
-.btn-pp{background:linear-gradient(135deg,var(--pp),#9B59B6);color:#fff}
-.btn-sc{background:linear-gradient(135deg,var(--sc),var(--sl));color:#2D1B1E;box-shadow:0 4px 16px rgba(212,175,55,.25)}
-.btn-dk{background:linear-gradient(135deg,#2C3E50,#34495E);color:#fff}
-.btn-sm{padding:7px 14px;font-size:.76em;border-radius:8px}
-.btn-xs{padding:4px 10px;font-size:.72em;border-radius:6px}
-.bg{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
-.btn:active{transform:scale(.97)!important}
-
-/* ====== APP ====== */
-.app{display:none}.app.show{display:block}
-
-.hdr{background:var(--gd);color:#fff;box-shadow:0 4px 24px rgba(139,26,43,.2);
-  position:sticky;top:0;z-index:1000}
-.htop{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;flex-wrap:wrap;gap:10px}
-.hleft{display:flex;align-items:center;gap:12px}
-.hinfo h1{font-size:.85em;font-weight:800;letter-spacing:.3px}
-.hinfo p{font-size:.68em;opacity:.75}
-.hright{display:flex;align-items:center;gap:10px}
-.ubadge{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:20px;
-  font-size:.76em;display:flex;align-items:center;gap:6px;backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.15)}
-.btn-out{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);
-  padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.74em;font-weight:600;
-  transition:all .3s;backdrop-filter:blur(10px)}
-.btn-out:hover{background:rgba(255,255,255,.25)}
-.hbar{height:3px;background:linear-gradient(90deg,var(--sc),var(--sl),var(--sc))}
-
-.nav{background:var(--pd);display:flex;justify-content:center;flex-wrap:wrap;
-  gap:2px;padding:0 8px;border-top:1px solid rgba(255,255,255,.08)}
-.nb{padding:10px 14px;background:transparent;color:rgba(255,255,255,.65);border:none;
-  cursor:pointer;font-size:.78em;font-weight:600;transition:all .3s;
-  border-bottom:3px solid transparent;display:flex;align-items:center;gap:5px;
-  font-family:'Inter',sans-serif}
-.nb:hover{color:#fff;background:rgba(255,255,255,.06)}
-.nb.on{color:var(--sl);border-bottom-color:var(--sc);background:rgba(255,255,255,.04)}
-
-.mn{max-width:1000px;margin:0 auto;padding:20px 16px}
-.pg{display:none;animation:fadeUp .35s ease}.pg.on{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-/* ====== CARDS ====== */
-.cd{background:var(--cd);border-radius:var(--rd);box-shadow:var(--sh);
-  margin-bottom:18px;overflow:hidden;border:1px solid var(--bd)}
-.ch{padding:14px 20px;font-weight:700;font-size:.88em;display:flex;align-items:center;
-  gap:9px;border-bottom:1px solid var(--bd);color:#fff}
-.ch.gr{background:var(--gd)}
-.ch.dk{background:linear-gradient(135deg,#2C3E50,#34495E)}
-.ch.bl{background:linear-gradient(135deg,var(--in),#3498DB)}
-.ch.gd{background:linear-gradient(135deg,#B8960C,#D4AF37)}
-.ch.rd{background:linear-gradient(135deg,var(--er),#C0392B)}
-.ch.pp{background:linear-gradient(135deg,var(--pp),#9B59B6)}
-.ch.or{background:linear-gradient(135deg,#D35400,#E67E22)}
-.ch.tl{background:linear-gradient(135deg,#16A085,#1ABC9C)}
-.cb{padding:20px}
-
-/* ====== HERO ====== */
-.hero{background:var(--gd);color:#fff;border-radius:var(--rd);
-  padding:28px 22px;margin-bottom:18px;text-align:center;
-  box-shadow:var(--s2);position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:280px;height:280px;
-  background:rgba(212,175,55,.06);border-radius:50%}
-.hero::after{content:'';position:absolute;bottom:-40%;left:-10%;width:200px;height:200px;
-  background:rgba(255,255,255,.03);border-radius:50%}
-.hero .ck{font-size:2.6em;font-weight:900;position:relative;margin:8px 0 4px;
-  text-shadow:0 2px 8px rgba(0,0,0,.2)}
-.hero .dt{font-size:.9em;opacity:.85;position:relative;font-weight:500}
-.hero .hl{font-size:.78em;opacity:.6;margin-top:6px;position:relative}
-
-/* ====== STATS ====== */
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
-.sbox{background:var(--cd);border-radius:var(--rd);padding:18px;text-align:center;
-  box-shadow:var(--sh);border:1px solid var(--bd);position:relative;overflow:hidden;transition:transform .2s}
-.sbox:hover{transform:translateY(-3px)}
-.sbox::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
-.sbox:nth-child(1)::before{background:var(--ok)}.sbox:nth-child(2)::before{background:var(--in)}
-.sbox:nth-child(3)::before{background:var(--wn)}.sbox:nth-child(4)::before{background:var(--sc)}
-.sbox .si{font-size:1.6em;margin-bottom:4px}
-.sbox .snum{font-size:1.8em;font-weight:900;color:var(--pr);margin:2px 0}
-.sbox .slbl{font-size:.7em;color:var(--t3);font-weight:600}
-
-/* ====== REKAP BOX ====== */
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
-.rbox{text-align:center;padding:14px 8px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--cd)}
-.rbox .rnum{font-size:1.7em;font-weight:900}
-.rbox .rlbl{font-size:.7em;color:var(--t3);margin-top:3px;font-weight:600}
-.rbox.rh .rnum{color:var(--ok)}.rbox.ri .rnum{color:var(--wn)}
-.rbox.rs .rnum{color:var(--in)}.rbox.ra .rnum{color:var(--er)}
-
-/* ====== TABLE ====== */
-.tw{overflow-x:auto;border-radius:var(--r2);margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:.82em}
-table thead{background:var(--gd);color:#fff}
-table thead th{padding:12px 14px;text-align:left;font-weight:700;
-  white-space:nowrap;text-transform:uppercase;font-size:.74em;letter-spacing:.5px}
-table tbody td{padding:10px 14px;border-bottom:1px solid var(--bd)}
-table tbody tr{transition:background .2s}
-table tbody tr:hover{background:#FDF0F2}
-table tbody tr:nth-child(even){background:#FDFAFB}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;
-  font-size:.72em;font-weight:700;text-transform:uppercase}
-.bh{background:#D4EDDA;color:#155724}.bi{background:#FFF3CD;color:#856404}
-.bs{background:#D1ECF1;color:#0C5460}.ba{background:#F8D7DA;color:#721C24}
-.bp{background:#FFF3CD;color:#856404;border:1px solid #FFE69C}
-
-/* ====== STATUS PILIH ====== */
-.sopts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.sopt{flex:1;min-width:90px;padding:14px 10px;text-align:center;border:3px solid var(--bd);
-  border-radius:var(--r2);cursor:pointer;transition:all .3s;font-weight:700;font-size:.85em;background:#fff}
-.sopt:hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.sopt .se{font-size:1.6em;display:block;margin-bottom:4px}
-.sopt input{display:none}
-.sopt.sh{border-color:var(--ok);background:#D4EDDA;color:#155724}
-.sopt.si{border-color:var(--wn);background:#FFF3CD;color:#856404}
-.sopt.ss{border-color:var(--in);background:#D1ECF1;color:#0C5460}
-
-/* ====== SUCCESS ====== */
-.sucbox{text-align:center;padding:30px 20px;border-radius:var(--rd);
-  background:linear-gradient(135deg,#D4EDDA,#C3E6CB);border:2px solid var(--ok);margin-top:12px}
-.sucbox .sico{font-size:3.5em;margin-bottom:8px}
-.sucbox h2{color:var(--ok);margin-bottom:6px;font-size:1.3em;font-weight:800}
-.sucbox p{color:var(--t2);font-size:.88em}
-.sucbox .wkt{background:#fff;display:inline-block;padding:8px 18px;border-radius:20px;
-  margin-top:10px;font-weight:700;color:var(--pd);box-shadow:var(--sh);font-size:.9em}
-
-/* ====== JADWAL ====== */
-.ji{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r2);
-  padding:14px 16px;margin-bottom:10px;transition:all .2s}
-.ji:hover{transform:translateX(4px);border-color:var(--pr);box-shadow:var(--sh)}
-.ji.now{border-left:5px solid var(--ok);background:#F0FFF4}
-.ji .jn{font-weight:700;color:var(--pd);font-size:.9em;margin-bottom:3px}
-.ji .jd{font-size:.76em;color:var(--t3);display:flex;gap:12px;flex-wrap:wrap}
-.jsks{background:var(--pr);color:#fff;padding:2px 9px;border-radius:10px;font-size:.66em;font-weight:700}
-
-/* ====== MISC ====== */
-.dot{width:9px;height:9px;background:#FF4444;border-radius:50%;display:inline-block;
-  animation:blink 1s infinite;margin-right:4px}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.dot.g{background:var(--ok)}
-
-.ibox{padding:12px 16px;border-radius:var(--r2);font-size:.82em;margin-top:12px;line-height:1.5}
-.ibox.grn{background:#E8F5E9;border:1px solid #A5D6A7;color:#1B5E20}
-.ibox.ylw{background:#FFFDE7;border:1px solid #FFF59D;color:#7E6500}
-.ibox.red{background:#FCE4EC;border:1px solid #F48FB1;color:#880E4F}
-.ibox.blu{background:#E3F2FD;border:1px solid #90CAF9;color:#0D47A1}
-
-.sep{border:none;border-top:1px solid var(--bd);margin:18px 0}
-
-.pcard{background:linear-gradient(135deg,rgba(139,26,43,.03),rgba(139,26,43,.01));
-  border:1px solid var(--bd);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
-.pcard .plbl{font-size:.74em;color:var(--t3);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px}
-.pcard .pval{font-size:.93em;font-weight:600;color:var(--tx)}
-
-/* Pending count badge */
-.pending-badge{background:var(--sc);color:var(--pd);font-size:.68em;font-weight:800;
-  padding:2px 8px;border-radius:10px;margin-left:6px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
-
-/* ====== CHECKBOX GRID (Assign MK) ====== */
-.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;
-  max-height:350px;overflow-y:auto;border:1px solid var(--bd);border-radius:var(--r2);padding:12px}
-.mk-item{display:flex;align-items:flex-start;gap:8px;padding:10px;border:2px solid var(--bd);
-  border-radius:var(--r2);cursor:pointer;transition:all .2s;font-size:.82em}
-.mk-item:hover{border-color:var(--pr);background:rgba(139,26,43,.03)}
-.mk-item.checked{border-color:var(--ok);background:#D4EDDA}
-.mk-item input[type=checkbox]{width:18px;height:18px;margin-top:1px;accent-color:var(--pr);cursor:pointer;flex-shrink:0}
-.mk-item .mkn{font-weight:700;color:var(--pd);line-height:1.3;font-size:.85em}
-.mk-item .mkd{font-size:.75em;color:var(--t3);margin-top:2px}
-.mk-sem{font-size:.8em;font-weight:800;color:var(--pr);margin:10px 0 6px;padding-bottom:5px;
-  border-bottom:2px solid var(--bd);grid-column:1/-1}
-
-/* ====== NOTIFY ====== */
-.ntf{position:fixed;top:16px;right:16px;padding:14px 20px;border-radius:var(--r2);
-  color:#fff;font-weight:600;z-index:9999;animation:slideR .4s cubic-bezier(.175,.885,.32,1.275);
-  box-shadow:var(--s2);max-width:360px;display:flex;align-items:center;gap:8px;font-size:.87em}
-@keyframes slideR{from{opacity:0;transform:translateX(80px) scale(.9)}to{opacity:1;transform:translateX(0) scale(1)}}
-.ntf.no{background:linear-gradient(135deg,var(--ok),#34A65F)}
-.ntf.ne{background:linear-gradient(135deg,var(--pr),var(--pl))}
-.ntf.ni{background:linear-gradient(135deg,var(--in),#3498DB)}
-
-/* ====== LOADING ====== */
-.lov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(253,246,247,.92);
-  z-index:5000;display:none;align-items:center;justify-content:center;
-  flex-direction:column;gap:14px;backdrop-filter:blur(6px)}
-.lov.show{display:flex}
-.spin{width:44px;height:44px;border:4px solid var(--bd);border-top-color:var(--pr);
-  border-radius:50%;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.ltxt{color:var(--t2);font-weight:700;font-size:.88em}
-
-/* ====== MODAL ====== */
-.mbg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(92,16,24,.5);
-  z-index:2000;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
-.mbg.show{display:flex}
-.mbox{background:#fff;border-radius:var(--rd);max-width:480px;width:100%;
-  box-shadow:var(--s2);animation:popIn .35s cubic-bezier(.175,.885,.32,1.275);
-  max-height:92vh;overflow-y:auto}
-.mbox.wide{max-width:680px}
-.mtop{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;
-  background:var(--gd);color:#fff;border-radius:var(--rd) var(--rd) 0 0}
-.mtop h3{font-size:.9em;font-weight:700}
-.mclose{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;
-  border-radius:50%;cursor:pointer;font-size:.95em;display:flex;align-items:center;
-  justify-content:center;transition:all .2s}
-.mclose:hover{background:rgba(255,255,255,.3)}
-.mbody{padding:20px}
-.mfoot{padding:12px 20px;border-top:1px solid var(--bd);display:flex;justify-content:flex-end;gap:8px;background:#FDFAFB;border-radius:0 0 var(--rd) var(--rd)}
-
-/* ====== FOOTER ====== */
-.ft{text-align:center;padding:16px;color:var(--t3);font-size:.74em;
-  margin-top:20px;border-top:1px solid var(--bd);background:#fff}
-
-/* ====== RESPONSIVE ====== */
-@media(max-width:768px){
-  .htop{flex-direction:column;align-items:flex-start}
-  .hright{width:100%;justify-content:space-between}
-  .nb{padding:8px 9px;font-size:.72em}.nb .nt{display:none}
-  .sgrid{grid-template-columns:repeat(2,1fr)}
-  .sopts{flex-direction:column}
-  .fr{grid-template-columns:1fr}
-  .mk-grid{grid-template-columns:1fr}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--surface-2);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
-@media(max-width:480px){.mn{padding:12px 8px}.rgrid{grid-template-columns:repeat(2,1fr)}}
-@media print{
-  .hdr,.nav,.ft,.btn,.no-print,.lp{display:none!important}
-  .pg{display:block!important}body{background:#fff}
-  .cd{box-shadow:none;border:1px solid #ccc}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-3); }
+::-webkit-scrollbar-thumb { background: var(--ruby-light); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ruby); }
+
+/* ═══════════════════════════════════════════
+   LOGIN PAGE
+═══════════════════════════════════════════ */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-left {
+  flex: 1;
+  background: var(--grad-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-left::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.15) 0%, transparent 70%);
+  top: -150px; right: -150px;
+}
+.auth-left::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+}
+
+.auth-brand {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+
+.auth-logo-wrap {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  border: 2px solid rgba(201,168,76,.5);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.auth-logo-wrap i { font-size: 34px; color: var(--gold-light); }
+
+.auth-brand h1 {
+  font-size: 1.9em;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+.auth-brand h1 span { color: var(--gold-light); }
+.auth-brand p { font-size: .82em; opacity: .75; line-height: 1.6; max-width: 280px; }
+
+.auth-decorations {
+  position: absolute;
+  z-index: 0;
+  bottom: 40px;
+  left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 40px;
+}
+.auth-stat-pill {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-full);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(8px);
+}
+.auth-stat-pill i { color: var(--gold-light); font-size: .9em; }
+.auth-stat-pill span { color: rgba(255,255,255,.85); font-size: .78em; font-weight: 500; }
+
+.auth-right {
+  width: 480px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 40px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.auth-right::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: var(--grad-gold);
+}
+
+.auth-header { margin-bottom: 28px; }
+.auth-header .subtitle {
+  font-size: .75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--ruby);
+  margin-bottom: 6px;
+}
+.auth-header h2 {
+  font-size: 1.65em;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+.auth-header p { font-size: .83em; color: var(--ink-soft); margin-top: 4px; }
+
+/* Role Switcher */
+.role-switcher {
+  display: flex;
+  background: var(--surface-3);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 3px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.role-btn {
+  flex: 1;
+  padding: 9px 8px;
+  border: none;
+  background: transparent;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-family: inherit;
+  font-size: .76em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(.4,0,.2,1);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.role-btn i { font-size: .95em; }
+.role-btn:hover { color: var(--ruby); background: rgba(139,26,43,.05); }
+.role-btn.active {
+  background: var(--ruby);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(139,26,43,.3);
+}
+
+/* Error */
+.auth-err {
+  display: none;
+  padding: 12px 16px;
+  background: var(--er-bg);
+  border: 1px solid rgba(192,57,43,.15);
+  border-left: 4px solid var(--er);
+  border-radius: var(--radius-sm);
+  font-size: .82em;
+  color: var(--er);
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: shake .4s ease;
+}
+.auth-err.show { display: flex; align-items: center; gap: 8px; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Register Toggle */
+.auth-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.auth-toggle-row span { font-size: .8em; color: var(--ink-soft); }
+.link-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: .8em;
+  font-weight: 700; color: var(--ruby);
+  padding: 0; text-decoration: underline;
+  text-decoration-color: rgba(139,26,43,.3);
+  transition: all .2s;
+}
+.link-btn:hover { color: var(--ruby-dark); text-decoration-color: var(--ruby); }
+
+/* Register back btn */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: .8em;
+  font-weight: 600; color: var(--ink-soft);
+  padding: 0; margin-bottom: 20px;
+  transition: all .2s;
+}
+.back-btn:hover { color: var(--ruby); }
+
+.auth-foot {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: .72em;
+  color: var(--ink-pale);
+}
+
+/* ═══════════════════════════════════════════
+   FORM ELEMENTS
+═══════════════════════════════════════════ */
+.fg { margin-bottom: 16px; }
+.fg label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .8em;
+  font-weight: 700;
+  color: var(--ink-mid);
+  letter-spacing: .2px;
+}
+.req { color: var(--ruby); }
+
+.input-wrap { position: relative; }
+.input-icon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-pale);
+  font-size: .9em;
+  pointer-events: none;
+  transition: color .2s;
+}
+.fc {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: .88em;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  transition: all .25s;
+  -webkit-appearance: none;
+}
+.fc:focus {
+  outline: none;
+  border-color: var(--ruby);
+  box-shadow: 0 0 0 4px rgba(139,26,43,.08);
+}
+.fc:focus + .input-icon, .input-wrap:focus-within .input-icon { color: var(--ruby); }
+.fc::placeholder { color: var(--ink-pale); font-weight: 400; }
+.fc.no-icon { padding-left: 16px; }
+select.fc {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%237A5060' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: .84em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(.4,0,.2,1);
+  letter-spacing: .3px;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.12);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.btn:hover::after { opacity: 1; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+.btn-full { width: 100%; }
+.btn-lg { padding: 14px 24px; font-size: .9em; }
+.btn-sm { padding: 8px 16px; font-size: .78em; border-radius: var(--radius-sm); }
+.btn-xs { padding: 5px 12px; font-size: .72em; border-radius: var(--radius-sm); }
+
+.btn-ruby {
+  background: var(--grad-main);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(139,26,43,.3);
+}
+.btn-ruby:hover { box-shadow: 0 8px 24px rgba(139,26,43,.4); transform: translateY(-1px); }
+
+.btn-gold {
+  background: var(--grad-gold);
+  color: var(--ruby-deep);
+  box-shadow: 0 4px 14px rgba(201,168,76,.25);
+}
+.btn-gold:hover { box-shadow: 0 6px 20px rgba(201,168,76,.35); transform: translateY(-1px); }
+
+.btn-ok {
+  background: linear-gradient(135deg, #166534, var(--ok));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(30,126,74,.25);
+}
+.btn-ok:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,126,74,.35); }
+
+.btn-danger {
+  background: linear-gradient(135deg, #991B1B, var(--er));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(192,57,43,.2);
+}
+.btn-info {
+  background: linear-gradient(135deg, #1E3A8A, var(--in));
+  color: #fff;
+}
+.btn-purple {
+  background: linear-gradient(135deg, #4C1D95, var(--pp));
+  color: #fff;
+}
+.btn-slate {
+  background: linear-gradient(135deg, #1E293B, #334155);
+  color: #fff;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ruby);
+  border: 1.5px solid var(--ruby-soft);
+}
+.btn-ghost:hover { background: var(--ruby-pale); border-color: var(--ruby); }
+
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+/* ═══════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════ */
+.app { display: none; }
+.app.show { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--grad-main);
+  box-shadow: 0 2px 20px rgba(92,15,26,.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  gap: 16px;
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-icon {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.topbar-brand h1 { font-size: .92em; font-weight: 800; color: #fff; letter-spacing: -.3px; }
+.topbar-brand p { font-size: .66em; color: rgba(255,255,255,.6); }
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.user-chip {
+  display: flex; align-items: center; gap: 9px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius-full);
+  padding: 6px 16px 6px 6px;
+  backdrop-filter: blur(8px);
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--grad-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ruby-deep);
+  flex-shrink: 0;
+}
+.user-chip .user-name { font-size: .76em; font-weight: 700; color: #fff; }
+.user-chip .user-role { font-size: .66em; color: rgba(255,255,255,.6); }
+
+.logout-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  border: none; cursor: pointer;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,.8);
+  font-size: .85em;
+  transition: all .2s;
+}
+.logout-btn:hover { background: rgba(255,255,255,.2); color: #fff; }
+
+/* GOLD LINE */
+.gold-line { height: 3px; background: var(--grad-gold); }
+
+/* NAVBAR */
+.navbar {
+  background: var(--ruby-deep);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px 16px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,.6);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: .78em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+}
+.nav-item i { font-size: .9em; }
+.nav-item:hover { color: rgba(255,255,255,.9); background: rgba(255,255,255,.07); }
+.nav-item.active {
+  color: var(--gold-light);
+  background: rgba(201,168,76,.12);
+}
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.nav-badge {
+  background: var(--gold);
+  color: var(--ruby-deep);
+  font-size: .66em;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 99px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  width: 100%;
+}
+
+/* PAGES */
+.page { display: none; animation: fadeSlide .3s ease; }
+.page.active { display: block; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.card-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .9em; font-weight: 800; color: var(--ink);
+}
+.card-title .ch-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9em;
+  flex-shrink: 0;
+}
+.ch-ruby { background: var(--ruby-soft); color: var(--ruby); }
+.ch-gold { background: var(--gold-pale); color: #9A7000; }
+.ch-ok { background: var(--ok-bg); color: var(--ok); }
+.ch-in { background: var(--in-bg); color: var(--in); }
+.ch-pp { background: var(--pp-bg); color: var(--pp); }
+.ch-wn { background: var(--wn-bg); color: var(--wn); }
+.ch-er { background: var(--er-bg); color: var(--er); }
+
+.card-body { padding: 22px; }
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════ */
+.hero-section {
+  background: var(--grad-main);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.12) 0%, transparent 65%);
+  top: -150px; right: -80px;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 70%);
+  bottom: -80px; left: -40px;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-time {
+  font-size: 3em;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-date { font-size: .88em; color: rgba(255,255,255,.75); font-weight: 500; margin-bottom: 12px; }
+.hero-greeting { font-size: .9em; color: rgba(255,255,255,.9); font-weight: 600; }
+.hero-greeting strong { color: var(--gold-light); }
+
+/* ═══════════════════════════════════════════
+   STAT GRID
+═══════════════════════════════════════════ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.stat-card .sc-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1em;
+  margin-bottom: 12px;
+}
+.stat-card .sc-num {
+  font-size: 2em;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.stat-card .sc-lbl {
+  font-size: .72em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px; width: 100%;
+}
+.sc-ruby .sc-icon { background: var(--ruby-soft); color: var(--ruby); }
+.sc-ruby::after { background: var(--ruby); }
+.sc-gold .sc-icon { background: var(--gold-pale); color: #9A7000; }
+.sc-gold::after { background: var(--gold); }
+.sc-ok .sc-icon { background: var(--ok-bg); color: var(--ok); }
+.sc-ok::after { background: var(--ok); }
+.sc-wn .sc-icon { background: var(--wn-bg); color: var(--wn); }
+.sc-wn::after { background: var(--wn); }
+
+/* ═══════════════════════════════════════════
+   SCHEDULE ITEMS
+═══════════════════════════════════════════ */
+.schedule-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 10px;
+  transition: all .2s;
+}
+.schedule-item:hover { border-color: var(--ruby-soft); box-shadow: var(--shadow-sm); transform: translateX(3px); }
+.schedule-item.today { border-left: 4px solid var(--ok); background: var(--ok-bg); }
+.schedule-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--border-2);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.schedule-dot.active { background: var(--ok); box-shadow: 0 0 0 4px var(--ok-bg); }
+.schedule-content { flex: 1; }
+.schedule-name { font-size: .88em; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.schedule-meta { display: flex; gap: 14px; flex-wrap: wrap; }
+.schedule-meta span { font-size: .74em; color: var(--ink-soft); display: flex; align-items: center; gap: 4px; }
+.schedule-meta i { font-size: .8em; color: var(--ruby); }
+.sks-badge {
+  background: var(--ruby);
+  color: #fff;
+  font-size: .65em;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   ATTENDANCE STATUS SELECTOR
+═══════════════════════════════════════════ */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+.status-opt {
+  padding: 16px 10px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-2);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: center;
+  transition: all .25s;
+  font-family: inherit;
+}
+.status-opt:hover { border-color: var(--ruby); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.status-opt input[type=radio] { display: none; }
+.status-opt .s-icon { font-size: 1.8em; display: block; margin-bottom: 6px; }
+.status-opt .s-label { font-size: .78em; font-weight: 800; color: var(--ink-mid); letter-spacing: .5px; }
+.status-opt.sel-hadir { border-color: var(--ok); background: var(--ok-bg); }
+.status-opt.sel-hadir .s-label { color: var(--ok); }
+.status-opt.sel-izin { border-color: var(--wn); background: var(--wn-bg); }
+.status-opt.sel-izin .s-label { color: var(--wn); }
+.status-opt.sel-sakit { border-color: var(--in); background: var(--in-bg); }
+.status-opt.sel-sakit .s-label { color: var(--in); }
+
+/* ═══════════════════════════════════════════
+   SUCCESS STATE
+═══════════════════════════════════════════ */
+.success-state {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--ok-bg), #DCFCE7);
+  border: 2px solid rgba(30,126,74,.15);
+}
+.success-state .ss-icon { font-size: 3.5em; margin-bottom: 12px; display: block; }
+.success-state h3 { font-size: 1.2em; font-weight: 900; color: var(--ok); margin-bottom: 6px; }
+.success-state p { font-size: .84em; color: var(--ok); opacity: .85; }
+.success-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  padding: 8px 20px;
+  border-radius: 99px;
+  margin-top: 14px;
+  font-weight: 800;
+  font-size: .85em;
+  color: var(--ok);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ═══════════════════════════════════════════
+   TABLES
+═══════════════════════════════════════════ */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-md); margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .82em; }
+thead {
+  background: linear-gradient(135deg, var(--ruby-deep), var(--ruby));
+  color: #fff;
+}
+thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: .74em;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: var(--ruby-pale); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ═══════════════════════════════════════════
+   BADGES
+═══════════════════════════════════════════ */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: .72em;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.b-ok { background: var(--ok-bg); color: var(--ok); }
+.b-iz { background: var(--wn-bg); color: var(--wn); }
+.b-sk { background: var(--in-bg); color: var(--in); }
+.b-al { background: var(--er-bg); color: var(--er); }
+.b-pend { background: var(--wn-bg); color: var(--wn); border: 1px solid rgba(176,122,0,.2); }
+.b-ruby { background: var(--ruby-soft); color: var(--ruby); }
+
+/* ═══════════════════════════════════════════
+   REKAP SUMMARY
+═══════════════════════════════════════════ */
+.rekap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.rekap-box {
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.rekap-box .rn { font-size: 2em; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.rekap-box .rl { font-size: .7em; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-soft); }
+.rh .rn { color: var(--ok); } .ri .rn { color: var(--wn); } .rs .rn { color: var(--in); } .ra .rn { color: var(--er); }
+
+/* ═══════════════════════════════════════════
+   MK ASSIGN GRID
+═══════════════════════════════════════════ */
+.mk-assign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.mk-assign-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all .2s;
+  background: var(--surface);
+}
+.mk-assign-item:hover { border-color: var(--ruby); background: var(--ruby-pale); }
+.mk-assign-item.checked { border-color: var(--ok); background: var(--ok-bg); }
+.mk-assign-item input { width: 17px; height: 17px; accent-color: var(--ruby); margin-top: 1px; flex-shrink: 0; }
+.mk-assign-item .mk-n { font-size: .8em; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.mk-assign-item .mk-d { font-size: .72em; color: var(--ink-soft); margin-top: 3px; }
+.sem-sep { font-size: .76em; font-weight: 800; color: var(--ruby); text-transform: uppercase; letter-spacing: 1px; grid-column: 1/-1; padding: 8px 4px 4px; border-bottom: 2px solid var(--ruby-soft); margin-bottom: 4px; }
+
+/* ═══════════════════════════════════════════
+   PENDING CARD
+═══════════════════════════════════════════ */
+.pending-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  margin-bottom: 10px;
+  transition: all .2s;
+}
+.pending-item:hover { box-shadow: var(--shadow-sm); }
+.pending-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--grad-main);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-weight: 900;
+  font-size: .92em;
+  flex-shrink: 0;
+}
+.pending-info { flex: 1; }
+.pending-info .pi-name { font-size: .9em; font-weight: 700; color: var(--ink); }
+.pending-info .pi-meta { font-size: .76em; color: var(--ink-soft); margin-top: 2px; display: flex; gap: 12px; flex-wrap: wrap; }
+.pending-info .pi-meta i { color: var(--ruby); font-size: .85em; }
+.pending-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════
+   PROFILE CARD
+═══════════════════════════════════════════ */
+.profile-hero {
+  background: var(--grad-main);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.profile-hero::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 70%);
+  top: -100px; right: -50px;
+}
+.profile-avatar-lg {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--grad-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6em; font-weight: 900;
+  color: var(--ruby-deep);
+  border: 3px solid rgba(255,255,255,.2);
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.profile-hero-info { position: relative; z-index: 1; }
+.profile-hero-info h3 { font-size: 1.1em; font-weight: 900; color: #fff; margin-bottom: 2px; }
+.profile-hero-info p { font-size: .78em; color: rgba(255,255,255,.7); }
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.profile-row:last-child { border-bottom: none; }
+.profile-row-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--ruby-soft);
+  color: var(--ruby);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85em;
+  flex-shrink: 0;
+}
+.profile-row-label { font-size: .72em; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .4px; }
+.profile-row-value { font-size: .9em; font-weight: 700; color: var(--ink); margin-top: 1px; }
+
+/* ═══════════════════════════════════════════
+   DOSEN DASHBOARD MK CARD
+═══════════════════════════════════════════ */
+.mk-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: var(--surface);
+  margin-bottom: 10px;
+  transition: all .2s;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.mk-card:hover { box-shadow: var(--shadow-sm); border-color: var(--ruby-soft); }
+.mk-card.is-today { border-left: 4px solid var(--ok); }
+.mk-card-left {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--ruby-soft);
+  color: var(--ruby);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1em;
+  flex-shrink: 0;
+}
+.mk-card-left.today-icon { background: var(--ok-bg); color: var(--ok); }
+.mk-card-body { flex: 1; }
+.mk-card-name { font-size: .9em; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+.mk-card-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+.mk-card-meta span { font-size: .74em; color: var(--ink-soft); display: flex; align-items: center; gap: 4px; }
+.mk-card-meta i { color: var(--ruby); }
+.mk-card-right { text-align: right; flex-shrink: 0; }
+.absen-count { font-size: 1.1em; font-weight: 900; color: var(--ok); }
+.absen-count-lbl { font-size: .68em; color: var(--ink-pale); font-weight: 500; }
+
+/* ═══════════════════════════════════════════
+   NOTIFY
+═══════════════════════════════════════════ */
+.ntf {
+  position: fixed;
+  top: 20px; right: 20px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-weight: 600;
+  font-size: .85em;
+  z-index: 9999;
+  box-shadow: var(--shadow-xl);
+  display: flex; align-items: center; gap: 10px;
+  max-width: 380px;
+  animation: ntfIn .4s cubic-bezier(.175,.885,.32,1.275);
+  backdrop-filter: blur(8px);
+}
+@keyframes ntfIn {
+  from { opacity: 0; transform: translateX(60px) scale(.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.ntf.ok { background: linear-gradient(135deg, #166534, var(--ok)); }
+.ntf.er { background: var(--grad-main); }
+.ntf.inf { background: linear-gradient(135deg, #1E3A8A, var(--in)); }
+.ntf .ntf-icon { font-size: 1.1em; }
+
+/* ═══════════════════════════════════════════
+   LOADING
+═══════════════════════════════════════════ */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(253,240,242,.9);
+  z-index: 9000;
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px;
+  backdrop-filter: blur(8px);
+}
+.loading-overlay.show { display: flex; }
+.loader {
+  width: 48px; height: 48px;
+  border: 4px solid var(--ruby-soft);
+  border-top-color: var(--ruby);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: .85em; font-weight: 700; color: var(--ruby); }
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(61,10,17,.55);
+  z-index: 2000;
+  align-items: center; justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  max-width: 500px;
+  width: 100%;
+  box-shadow: var(--shadow-xl);
+  animation: modalIn .35s cubic-bezier(.175,.885,.32,1.275);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+.modal.wide { max-width: 700px; }
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(.88) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-header {
+  padding: 20px 24px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: .95em; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.modal-title i { color: var(--ruby); }
+.modal-close {
+  width: 32px; height: 32px;
+  border: none; cursor: pointer;
+  background: var(--surface-3);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85em;
+  transition: all .2s;
+}
+.modal-close:hover { background: var(--ruby-soft); color: var(--ruby); }
+.modal-body { padding: 24px; }
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 10px;
+  background: var(--surface-2);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* ═══════════════════════════════════════════
+   INFO BOXES
+═══════════════════════════════════════════ */
+.info-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: .82em;
+  font-weight: 500;
+  display: flex; align-items: flex-start; gap: 10px;
+  line-height: 1.5;
+}
+.info-box i { margin-top: 1px; flex-shrink: 0; }
+.ib-ok { background: var(--ok-bg); color: #14532D; border: 1px solid rgba(30,126,74,.15); }
+.ib-wn { background: var(--wn-bg); color: #78350F; border: 1px solid rgba(176,122,0,.15); }
+.ib-er { background: var(--er-bg); color: #7F1D1D; border: 1px solid rgba(192,57,43,.15); }
+.ib-in { background: var(--in-bg); color: #1E3A8A; border: 1px solid rgba(26,95,168,.15); }
+
+/* ═══════════════════════════════════════════
+   MK SELECT BOX (in form)
+═══════════════════════════════════════════ */
+.mk-selected-box {
+  background: var(--ruby-pale);
+  border: 1.5px solid var(--ruby-soft);
+  border-left: 4px solid var(--ruby);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.mk-selected-box .msb-name { font-weight: 800; color: var(--ruby-dark); font-size: .9em; }
+.mk-selected-box .msb-meta { font-size: .78em; color: var(--ink-soft); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+.mk-selected-box .msb-meta i { color: var(--ruby); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.app-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: .72em;
+  color: var(--ink-pale);
+}
+
+/* ═══════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════ */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ink-pale);
+}
+.empty-state i { font-size: 2.5em; margin-bottom: 12px; display: block; color: var(--ruby-soft); }
+.empty-state h4 { font-size: .9em; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+.empty-state p { font-size: .8em; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .auth-left { display: none; }
+  .auth-right { width: 100%; }
+}
+@media (max-width: 768px) {
+  .topbar-brand p, .user-chip .user-role { display: none; }
+  .nav-item .nav-text { display: none; }
+  .nav-item { padding: 8px 12px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .rekap-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .mk-assign-grid { grid-template-columns: 1fr; }
+  .status-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero-time { font-size: 2.2em; }
+}
+@media (max-width: 480px) {
+  .main-content { padding: 16px 12px; }
+  .rekap-grid { grid-template-columns: repeat(2, 1fr); }
+  .pending-actions { flex-direction: column; }
+}
+@media print {
+  .topbar, .navbar, .app-footer, .btn, .no-print, .auth-page { display: none !important; }
+  .page { display: block !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
 }
 </style>
 </head>
 <body>
 
-<!-- LOADING -->
-<div class="lov" id="ld"><div class="spin"></div><div class="ltxt" id="ltxt">Memuat...</div></div>
-
-<!-- ============ LOGIN PAGE ============ -->
-<div class="lp" id="lp">
-<div class="lcard">
-  <div class="lhead">
-    <div class="logo">🏛️</div>
-    <h1>Sistem Absensi Mahasiswa</h1>
-    <h2>Program Studi Hukum Ekonomi Syariah</h2>
-    <div class="sub">STAI Al Musdariyah Kota Cimahi | TA 2025-2026</div>
-  </div>
-  <div class="lbody">
-    <div class="ltabs" id="loginTabs">
-      <button class="ltab on" onclick="swRole('m',this)"><span class="ri">👨‍🎓</span>Mahasiswa</button>
-      <button class="ltab" onclick="swRole('d',this)"><span class="ri">👨‍🏫</span>Dosen</button>
-      <button class="ltab" onclick="swRole('a',this)"><span class="ri">🔐</span>Admin</button>
-    </div>
-    <div class="lerr" id="lerr"></div>
-
-    <!-- Form Mahasiswa Login -->
-    <div id="fm">
-      <div class="fg"><label>NIM</label>
-        <input type="text" class="fc" id="lnim" placeholder="Masukkan NIM Anda"></div>
-      <div class="fg"><label>Password</label>
-        <input type="password" class="fc" id="lmpw" placeholder="Masukkan password"
-          onkeyup="if(event.key==='Enter')doLogin()"></div>
-      <button class="btn btn-pr btn-bk btn-lg" onclick="doLogin()" id="btnLogin">🔑 MASUK</button>
-      <div style="text-align:center;margin-top:14px">
-        <span style="font-size:.82em;color:var(--t3)">Belum punya akun?</span>
-        <button class="btn btn-sc btn-sm" onclick="showRegister()" style="margin-left:6px">📝 DAFTAR</button>
-      </div>
-    </div>
-
-    <!-- Form Mahasiswa Register -->
-    <div id="fmr" style="display:none">
-      <div style="text-align:center;margin-bottom:16px">
-        <span style="font-size:2em">📝</span>
-        <h3 style="color:var(--pd);font-size:1em;margin-top:4px">Registrasi Mahasiswa Baru</h3>
-        <p style="font-size:.78em;color:var(--t3)">Isi data berikut. Akun harus di-approve oleh Admin.</p>
-      </div>
-      <div class="fg"><label>NIM <span class="req">*</span></label>
-        <input type="text" class="fc" id="rnim" placeholder="Contoh: 2023.HES.001"></div>
-      <div class="fg"><label>Nama Lengkap <span class="req">*</span></label>
-        <input type="text" class="fc" id="rnama" placeholder="Nama lengkap"></div>
-      <div class="fg"><label>Semester</label>
-        <select class="fc" id="rsem">
-          <option value="5">Semester 5</option><option value="7">Semester 7</option>
-        </select></div>
-      <div class="fg"><label>No. HP</label>
-        <input type="text" class="fc" id="rhp" placeholder="Nomor HP (opsional)"></div>
-      <div class="fg"><label>Password <span class="req">*</span></label>
-        <input type="password" class="fc" id="rpw" placeholder="Minimal 4 karakter"></div>
-      <div class="fg"><label>Konfirmasi Password <span class="req">*</span></label>
-        <input type="password" class="fc" id="rpwc" placeholder="Ulangi password"
-          onkeyup="if(event.key==='Enter')doRegister()"></div>
-      <button class="btn btn-ok btn-bk btn-lg" onclick="doRegister()" id="btnReg">📨 KIRIM REGISTRASI</button>
-      <div style="text-align:center;margin-top:12px">
-        <button class="btn btn-dk btn-sm" onclick="showLogin()">← Kembali ke Login</button>
-      </div>
-    </div>
-
-    <!-- Form Dosen -->
-    <div id="fd" style="display:none">
-      <div class="fg"><label>Nama Dosen</label>
-        <select class="fc" id="ldid"><option value="">-- Pilih --</option></select></div>
-      <div class="fg"><label>Password</label>
-        <input type="password" class="fc" id="ldpw" placeholder="Masukkan password"
-          onkeyup="if(event.key==='Enter')doLogin()"></div>
-      <button class="btn btn-pr btn-bk btn-lg" onclick="doLogin()" id="btnLoginD">🔑 MASUK</button>
-    </div>
-
-    <!-- Form Admin -->
-    <div id="fa" style="display:none">
-      <div class="fg"><label>Username</label>
-        <input type="text" class="fc" id="lau" placeholder="Username"
-          onkeyup="if(event.key==='Enter')doLogin()"></div>
-      <div class="fg"><label>Password</label>
-        <input type="password" class="fc" id="lap" placeholder="Password"
-          onkeyup="if(event.key==='Enter')doLogin()"></div>
-      <button class="btn btn-pr btn-bk btn-lg" onclick="doLogin()" id="btnLoginA">🔑 MASUK</button>
-    </div>
-
-    <div class="ibox grn" style="margin-top:16px" id="loginInfo">
-      <strong>ℹ️ Info:</strong><br>
-      👨‍🎓 Mahasiswa: Registrasi dulu, lalu tunggu approval Admin<br>
-      👨‍🏫 Dosen: Password default <b>dosen123</b><br>
-      🔐 Admin: <b>admin</b> / <b>admin123</b>
-    </div>
-  </div>
-  <div class="lfoot">© 2025 STAI Al Musdariyah Kota Cimahi</div>
-</div>
+<!-- ══════════ LOADING ══════════ -->
+<div class="loading-overlay" id="loading">
+  <div class="loader"></div>
+  <div class="loading-text" id="loadingText">Memuat...</div>
 </div>
 
-<!-- ============ APP ============ -->
-<div class="app" id="app">
-  <div class="hdr">
-    <div class="htop">
-      <div class="hleft">
-        <div class="hinfo"><h1>📚 Absensi — STAI Al Musdariyah</h1><p>Hukum Ekonomi Syariah | TA 2025-2026</p></div>
+<!-- ══════════════════════════════════════
+     AUTH PAGE
+══════════════════════════════════════ -->
+<div class="auth-page" id="authPage">
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-logo-wrap">
+        <i class="fa-solid fa-graduation-cap"></i>
       </div>
-      <div class="hright">
-        <div class="ubadge"><span id="badgeIcon">👤</span><span id="badgeName">User</span></div>
-        <button class="btn-out" onclick="doLogout()">🚪 Logout</button>
+      <h1>SI<span>ABSEN</span></h1>
+      <p>Sistem Informasi Absensi Mahasiswa<br>STAI Al Musdariyah Kota Cimahi</p>
+      <p style="margin-top:12px;font-size:.76em;opacity:.6">Program Studi Hukum Ekonomi Syariah<br>Tahun Akademik 2025 – 2026</p>
+    </div>
+    <div class="auth-decorations">
+      <div class="auth-stat-pill"><i class="fa-solid fa-users"></i><span>Semester 5 & 7 Non Reguler</span></div>
+      <div class="auth-stat-pill"><i class="fa-solid fa-video"></i><span>Perkuliahan via Zoom Meeting</span></div>
+      <div class="auth-stat-pill"><i class="fa-solid fa-shield-check"></i><span>Absensi Terverifikasi & Aman</span></div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-right">
+    <div class="auth-header">
+      <div class="subtitle">Selamat Datang</div>
+      <h2 id="authTitle">Masuk ke Akun Anda</h2>
+      <p id="authSubtitle">Pilih role dan masukkan kredensial Anda</p>
+    </div>
+
+    <!-- Role Switcher -->
+    <div class="role-switcher" id="roleSwitcher">
+      <button class="role-btn active" onclick="swRole('m',this)" id="roleM">
+        <i class="fa-solid fa-user-graduate"></i><span>Mahasiswa</span>
+      </button>
+      <button class="role-btn" onclick="swRole('d',this)" id="roleD">
+        <i class="fa-solid fa-chalkboard-user"></i><span>Dosen</span>
+      </button>
+      <button class="role-btn" onclick="swRole('a',this)" id="roleA">
+        <i class="fa-solid fa-shield-halved"></i><span>Admin</span>
+      </button>
+    </div>
+
+    <!-- Error -->
+    <div class="auth-err" id="authErr">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span id="authErrMsg"></span>
+    </div>
+
+    <!-- Form: Mahasiswa Login -->
+    <div id="formMhs">
+      <div class="fg">
+        <label>NIM Mahasiswa</label>
+        <div class="input-wrap">
+          <input type="text" class="fc" id="lNim" placeholder="Masukkan NIM Anda">
+          <i class="fa-solid fa-id-card input-icon"></i>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" class="fc" id="lMpw" placeholder="Masukkan password" onkeyup="if(event.key==='Enter')doLogin()">
+          <i class="fa-solid fa-lock input-icon"></i>
+        </div>
+      </div>
+      <button class="btn btn-ruby btn-full btn-lg" onclick="doLogin()" id="btnLogin">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+      </button>
+      <div class="auth-toggle-row">
+        <span>Belum punya akun?</span>
+        <button class="link-btn" onclick="showRegister()"><i class="fa-solid fa-user-plus"></i> Daftar Sekarang</button>
       </div>
     </div>
-    <div class="hbar"></div>
-    <div class="nav" id="navBar"></div>
+
+    <!-- Form: Mahasiswa Register -->
+    <div id="formReg" style="display:none">
+      <button class="back-btn" onclick="showLogin()">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Login
+      </button>
+      <div class="form-row">
+        <div class="fg">
+          <label>NIM <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="text" class="fc" id="rNim" placeholder="2023.HES.001">
+            <i class="fa-solid fa-hashtag input-icon"></i>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Semester</label>
+          <div class="input-wrap">
+            <select class="fc" id="rSem" style="padding-left:42px">
+              <option value="5">Semester 5</option>
+              <option value="7">Semester 7</option>
+            </select>
+            <i class="fa-solid fa-layer-group input-icon"></i>
+          </div>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Nama Lengkap <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="text" class="fc" id="rNama" placeholder="Nama sesuai KTP">
+          <i class="fa-solid fa-user input-icon"></i>
+        </div>
+      </div>
+      <div class="fg">
+        <label>No. HP (WhatsApp)</label>
+        <div class="input-wrap">
+          <input type="text" class="fc" id="rHp" placeholder="08xxxxxxxxxx">
+          <i class="fa-solid fa-phone input-icon"></i>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label>Password <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="password" class="fc" id="rPw" placeholder="Min. 4 karakter">
+            <i class="fa-solid fa-lock input-icon"></i>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Konfirmasi <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="password" class="fc" id="rPwC" placeholder="Ulangi password" onkeyup="if(event.key==='Enter')doRegister()">
+            <i class="fa-solid fa-lock-open input-icon"></i>
+          </div>
+        </div>
+      </div>
+      <div class="info-box ib-wn" style="margin-bottom:16px">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <div>Pendaftaran akan diverifikasi oleh Admin sebelum akun aktif. Proses biasanya 1×24 jam.</div>
+      </div>
+      <button class="btn btn-ok btn-full btn-lg" onclick="doRegister()" id="btnReg">
+        <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran
+      </button>
+    </div>
+
+    <!-- Form: Dosen -->
+    <div id="formDsn" style="display:none">
+      <div class="fg">
+        <label>Nama Dosen</label>
+        <div class="input-wrap">
+          <select class="fc" id="lDid" style="padding-left:42px">
+            <option value="">— Pilih Nama —</option>
+          </select>
+          <i class="fa-solid fa-chalkboard-user input-icon"></i>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" class="fc" id="lDpw" placeholder="Masukkan password" onkeyup="if(event.key==='Enter')doLogin()">
+          <i class="fa-solid fa-lock input-icon"></i>
+        </div>
+      </div>
+      <button class="btn btn-ruby btn-full btn-lg" onclick="doLogin()" id="btnLoginD">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+      </button>
+    </div>
+
+    <!-- Form: Admin -->
+    <div id="formAdm" style="display:none">
+      <div class="fg">
+        <label>Username</label>
+        <div class="input-wrap">
+          <input type="text" class="fc" id="lAu" placeholder="Username" onkeyup="if(event.key==='Enter')doLogin()">
+          <i class="fa-solid fa-user-shield input-icon"></i>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" class="fc" id="lAp" placeholder="Password" onkeyup="if(event.key==='Enter')doLogin()">
+          <i class="fa-solid fa-lock input-icon"></i>
+        </div>
+      </div>
+      <button class="btn btn-ruby btn-full btn-lg" onclick="doLogin()" id="btnLoginA">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+      </button>
+    </div>
+
+    <div class="auth-foot">
+      © 2025 STAI Al Musdariyah Kota Cimahi &nbsp;·&nbsp; Hukum Ekonomi Syariah
+    </div>
   </div>
-  <div class="mn" id="mainArea"></div>
-  <div class="ft"><p>© 2025 STAI Al Musdariyah Kota Cimahi — Program Studi Hukum Ekonomi Syariah</p></div>
 </div>
 
-<!-- ============ MODALS ============ -->
-
-<!-- Modal: Tambah/Edit Mahasiswa -->
-<div class="mbg" id="mdMhs"><div class="mbox">
-  <div class="mtop"><h3 id="mdMhsTitle">➕ Tambah Mahasiswa</h3><button class="mclose" onclick="CM('mdMhs')">✕</button></div>
-  <div class="mbody">
-    <input type="hidden" id="mhsMode" value="add">
-    <div class="fg"><label>NIM <span class="req">*</span></label><input type="text" class="fc" id="mhsNim"></div>
-    <div class="fg"><label>Nama <span class="req">*</span></label><input type="text" class="fc" id="mhsNama"></div>
-    <div class="fg"><label>Semester</label><select class="fc" id="mhsSem"><option value="5">Semester 5</option><option value="7">Semester 7</option></select></div>
-    <div class="fg"><label>No. HP</label><input type="text" class="fc" id="mhsHp"></div>
-    <div class="fg" id="mhsPwWrap"><label>Password</label><input type="text" class="fc" id="mhsPw" value="123456"></div>
+<!-- ══════════════════════════════════════
+     APP
+══════════════════════════════════════ -->
+<div class="app" id="appShell">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <div class="topbar-icon"><i class="fa-solid fa-graduation-cap" style="color:var(--gold-light)"></i></div>
+        <div>
+          <h1>SIABSEN — STAI Al Musdariyah</h1>
+          <p>Hukum Ekonomi Syariah · TA 2025–2026</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="user-avatar" id="uAvatar">?</div>
+          <div>
+            <div class="user-name" id="uName">User</div>
+            <div class="user-role" id="uRole">—</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+    <div class="gold-line"></div>
+    <nav class="navbar" id="navBar"></nav>
   </div>
-  <div class="mfoot"><button class="btn btn-er btn-sm" onclick="CM('mdMhs')">Batal</button><button class="btn btn-pr btn-sm" onclick="saveMhs()">💾 Simpan</button></div>
-</div></div>
 
-<!-- Modal: Tambah/Edit Dosen -->
-<div class="mbg" id="mdDsn"><div class="mbox">
-  <div class="mtop"><h3 id="mdDsnTitle">➕ Tambah Dosen</h3><button class="mclose" onclick="CM('mdDsn')">✕</button></div>
-  <div class="mbody">
-    <input type="hidden" id="dsnMode" value="add">
-    <div class="fg"><label>ID <span class="req">*</span></label><input type="text" class="fc" id="dsnId" placeholder="misal: d9"></div>
-    <div class="fg"><label>Nama <span class="req">*</span></label><input type="text" class="fc" id="dsnNama"></div>
-    <div class="fg"><label>No. HP</label><input type="text" class="fc" id="dsnHp"></div>
-    <div class="fg" id="dsnPwWrap"><label>Password</label><input type="text" class="fc" id="dsnPw" value="dosen123"></div>
+  <main class="main-content" id="mainContent"></main>
+
+  <footer class="app-footer">
+    © 2025 STAI Al Musdariyah Kota Cimahi &nbsp;·&nbsp; Program Studi Hukum Ekonomi Syariah
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- Modal: Add/Edit Mahasiswa -->
+<div class="modal-overlay" id="mdMhs">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fa-solid fa-user-graduate"></i><span id="mdMhsTitle">Tambah Mahasiswa</span></div>
+      <button class="modal-close" onclick="CM('mdMhs')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mhsMode" value="add">
+      <div class="form-row">
+        <div class="fg">
+          <label>NIM <span class="req">*</span></label>
+          <div class="input-wrap"><input type="text" class="fc" id="mhsNim" placeholder="2023.HES.001"><i class="fa-solid fa-hashtag input-icon"></i></div>
+        </div>
+        <div class="fg">
+          <label>Semester</label>
+          <div class="input-wrap"><select class="fc" id="mhsSem" style="padding-left:42px"><option value="5">Semester 5</option><option value="7">Semester 7</option></select><i class="fa-solid fa-layer-group input-icon"></i></div>
+        </div>
+      </div>
+      <div class="fg"><label>Nama Lengkap <span class="req">*</span></label><div class="input-wrap"><input type="text" class="fc" id="mhsNama" placeholder="Nama lengkap"><i class="fa-solid fa-user input-icon"></i></div></div>
+      <div class="fg"><label>No. HP</label><div class="input-wrap"><input type="text" class="fc" id="mhsHp" placeholder="08xxxxxxxxxx"><i class="fa-solid fa-phone input-icon"></i></div></div>
+      <div class="fg" id="mhsPwWrap"><label>Password</label><div class="input-wrap"><input type="text" class="fc" id="mhsPw" value="123456"><i class="fa-solid fa-key input-icon"></i></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="CM('mdMhs')">Batal</button>
+      <button class="btn btn-ruby btn-sm" onclick="saveMhs()"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+    </div>
   </div>
-  <div class="mfoot"><button class="btn btn-er btn-sm" onclick="CM('mdDsn')">Batal</button><button class="btn btn-pr btn-sm" onclick="saveDsn()">💾 Simpan</button></div>
-</div></div>
+</div>
+
+<!-- Modal: Add/Edit Dosen -->
+<div class="modal-overlay" id="mdDsn">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fa-solid fa-chalkboard-user"></i><span id="mdDsnTitle">Tambah Dosen</span></div>
+      <button class="modal-close" onclick="CM('mdDsn')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="dsnMode" value="add">
+      <div class="form-row">
+        <div class="fg"><label>ID Dosen <span class="req">*</span></label><div class="input-wrap"><input type="text" class="fc" id="dsnId" placeholder="d1, d9..."><i class="fa-solid fa-fingerprint input-icon"></i></div></div>
+        <div class="fg"><label>No. HP</label><div class="input-wrap"><input type="text" class="fc" id="dsnHp" placeholder="08xxxxxxxxxx"><i class="fa-solid fa-phone input-icon"></i></div></div>
+      </div>
+      <div class="fg"><label>Nama Lengkap <span class="req">*</span></label><div class="input-wrap"><input type="text" class="fc" id="dsnNama" placeholder="Nama lengkap dosen"><i class="fa-solid fa-user-tie input-icon"></i></div></div>
+      <div class="fg" id="dsnPwWrap"><label>Password</label><div class="input-wrap"><input type="text" class="fc" id="dsnPw" value="dosen123"><i class="fa-solid fa-key input-icon"></i></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="CM('mdDsn')">Batal</button>
+      <button class="btn btn-ruby btn-sm" onclick="saveDsn()"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal: Assign MK -->
-<div class="mbg" id="mdAssign"><div class="mbox wide">
-  <div class="mtop"><h3 id="mdAssignTitle">📖 Assign MK</h3><button class="mclose" onclick="CM('mdAssign')">✕</button></div>
-  <div class="mbody">
-    <input type="hidden" id="assignDsnId">
-    <div style="padding:12px;background:rgba(139,26,43,.04);border-radius:var(--r2);border-left:4px solid var(--pr);margin-bottom:14px">
-      <div style="font-weight:700;color:var(--pd)" id="assignDsnNama"></div>
-      <div style="font-size:.82em;color:var(--t3)">Centang MK yang diampu dosen ini</div>
+<div class="modal-overlay" id="mdAssign">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fa-solid fa-book-open"></i><span id="mdAssignTitle">Assign Mata Kuliah</span></div>
+      <button class="modal-close" onclick="CM('mdAssign')"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <div class="bg" style="margin-bottom:10px">
-      <button class="btn btn-ok btn-xs" onclick="chkAllMK(true)">✅ Pilih Semua</button>
-      <button class="btn btn-er btn-xs" onclick="chkAllMK(false)">❌ Hapus Semua</button>
+    <div class="modal-body">
+      <input type="hidden" id="assignDsnId">
+      <div class="mk-selected-box" style="margin-bottom:16px">
+        <div class="msb-name" id="assignDsnNama">—</div>
+        <div style="font-size:.78em;color:var(--ink-soft);margin-top:4px">Centang mata kuliah yang diampu</div>
+      </div>
+      <div class="btn-group" style="margin-bottom:12px;margin-top:0">
+        <button class="btn btn-ok btn-xs" onclick="chkAll(true)"><i class="fa-solid fa-check-double"></i> Pilih Semua</button>
+        <button class="btn btn-danger btn-xs" onclick="chkAll(false)"><i class="fa-solid fa-xmark"></i> Hapus Semua</button>
+      </div>
+      <div class="mk-assign-grid" id="mkGrid"></div>
     </div>
-    <div class="mk-grid" id="mkGrid"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="CM('mdAssign')">Batal</button>
+      <button class="btn btn-ruby btn-sm" onclick="saveAssign()"><i class="fa-solid fa-floppy-disk"></i> Simpan Assignment</button>
+    </div>
   </div>
-  <div class="mfoot"><button class="btn btn-er btn-sm" onclick="CM('mdAssign')">Batal</button><button class="btn btn-pr btn-sm" onclick="saveAssignMK()">💾 Simpan</button></div>
-</div></div>
+</div>
 
 <!-- Modal: Ganti Password -->
-<div class="mbg" id="mdPw"><div class="mbox">
-  <div class="mtop"><h3>🔑 Ganti Password</h3><button class="mclose" onclick="CM('mdPw')">✕</button></div>
-  <div class="mbody">
-    <div class="fg"><label>Password Lama</label><input type="password" class="fc" id="pwOld"></div>
-    <div class="fg"><label>Password Baru</label><input type="password" class="fc" id="pwNew" placeholder="Min 4 karakter"></div>
-    <div class="fg"><label>Konfirmasi</label><input type="password" class="fc" id="pwConf"></div>
+<div class="modal-overlay" id="mdPw">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fa-solid fa-key"></i><span>Ganti Password</span></div>
+      <button class="modal-close" onclick="CM('mdPw')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Password Lama</label><div class="input-wrap"><input type="password" class="fc" id="pwOld" placeholder="Password lama"><i class="fa-solid fa-lock input-icon"></i></div></div>
+      <div class="fg"><label>Password Baru</label><div class="input-wrap"><input type="password" class="fc" id="pwNew" placeholder="Minimal 4 karakter"><i class="fa-solid fa-lock-open input-icon"></i></div></div>
+      <div class="fg"><label>Konfirmasi Password Baru</label><div class="input-wrap"><input type="password" class="fc" id="pwConf" placeholder="Ulangi password baru"><i class="fa-solid fa-check-double input-icon"></i></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="CM('mdPw')">Batal</button>
+      <button class="btn btn-ruby btn-sm" onclick="doChangePw()"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+    </div>
   </div>
-  <div class="mfoot"><button class="btn btn-er btn-sm" onclick="CM('mdPw')">Batal</button><button class="btn btn-pr btn-sm" onclick="doChangePw()">💾 Simpan</button></div>
-</div></div>
+</div>
 
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
 <script>
-// ================================================================
+// ════════════════════════════════════════
 // CONFIG
-// ================================================================
-const API='https://script.google.com/macros/s/AKfycbwJ8o2MuIZ8IBBIhNirWjn4lJgr-BnnOjusgwaX8eCYgcL1BFrobeGe06Tn3bz4QI4G/exec';
+// ════════════════════════════════════════
+const API = 'https://script.google.com/macros/s/AKfycbwJ8o2MuIZ8IBBIhNirWjn4lJgr-BnnOjusgwaX8eCYgcL1BFrobeGe06Tn3bz4QI4G/exec';
 
-const JDW={
-5:[
-  {id:'s5m1',mk:"Kapita Selekta Hukum Ekonomi Syari'ah",sks:2,hari:"Jumat",jam:"13.00–14.30",media:"Zoom"},
-  {id:'s5m2',mk:"Ushul Fiqh",sks:3,hari:"Sabtu",jam:"08.00–09.30",media:"Zoom"},
-  {id:'s5m3',mk:"Pengantar Ilmu Hukum & Tata Hukum Indonesia",sks:3,hari:"Sabtu",jam:"09.30–11.00",media:"Zoom"},
-  {id:'s5m4',mk:"Hukum Perdata & Hukum Dagang",sks:3,hari:"Sabtu",jam:"11.00–13.30",media:"Zoom"},
-  {id:'s5m5',mk:"Kaidah Fiqih Muamalah",sks:2,hari:"Sabtu",jam:"13.30–15.00",media:"Zoom"}
-],7:[
-  {id:'s7m1',mk:"Kapita Selekta Hukum Ekonomi Syari'ah",sks:2,hari:"Jumat",jam:"13.00–14.30",media:"Zoom"},
-  {id:'s7m2',mk:"Metodologi Penelitian Hukum",sks:3,hari:"Sabtu",jam:"08.00–09.30",media:"Zoom"},
-  {id:'s7m3',mk:"Hukum Acara Peradilan Agama",sks:3,hari:"Sabtu",jam:"09.30–11.00",media:"Zoom"},
-  {id:'s7m4',mk:"Hukum Perbankan Syariah",sks:3,hari:"Sabtu",jam:"11.00–13.30",media:"Zoom"},
-  {id:'s7m5',mk:"Kaidah Fiqih Muamalah",sks:2,hari:"Sabtu",jam:"13.30–15.00",media:"Zoom"},
-  {id:'s7m6',mk:"Seminar Proposal Skripsi",sks:2,hari:"Sabtu",jam:"Menyesuaikan",media:"Zoom"}
-]};
-const getMK=id=>{let r=null;[5,7].forEach(s=>JDW[s].forEach(j=>{if(j.id===id)r={...j,sem:s}}));return r};
+const JDW = {
+  5: [
+    { id:'s5m1', mk:"Kapita Selekta Hukum Ekonomi Syari'ah", sks:2, hari:"Jumat",  jam:"13.00–14.30", media:"Zoom" },
+    { id:'s5m2', mk:"Ushul Fiqh",                              sks:3, hari:"Sabtu",  jam:"08.00–09.30", media:"Zoom" },
+    { id:'s5m3', mk:"Pengantar Ilmu Hukum & Tata Hukum Indonesia", sks:3, hari:"Sabtu", jam:"09.30–11.00", media:"Zoom" },
+    { id:'s5m4', mk:"Hukum Perdata & Hukum Dagang",            sks:3, hari:"Sabtu",  jam:"11.00–13.30", media:"Zoom" },
+    { id:'s5m5', mk:"Kaidah Fiqih Muamalah",                   sks:2, hari:"Sabtu",  jam:"13.30–15.00", media:"Zoom" }
+  ],
+  7: [
+    { id:'s7m1', mk:"Kapita Selekta Hukum Ekonomi Syari'ah", sks:2, hari:"Jumat",  jam:"13.00–14.30", media:"Zoom" },
+    { id:'s7m2', mk:"Metodologi Penelitian Hukum",             sks:3, hari:"Sabtu",  jam:"08.00–09.30", media:"Zoom" },
+    { id:'s7m3', mk:"Hukum Acara Peradilan Agama",             sks:3, hari:"Sabtu",  jam:"09.30–11.00", media:"Zoom" },
+    { id:'s7m4', mk:"Hukum Perbankan Syariah",                 sks:3, hari:"Sabtu",  jam:"11.00–13.30", media:"Zoom" },
+    { id:'s7m5', mk:"Kaidah Fiqih Muamalah",                   sks:2, hari:"Sabtu",  jam:"13.30–15.00", media:"Zoom" },
+    { id:'s7m6', mk:"Seminar Proposal Skripsi",                 sks:2, hari:"Sabtu",  jam:"Menyesuaikan", media:"Zoom" }
+  ]
+};
 
-// HELPERS
-const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-const nw=()=>new Date(),hi=()=>HR[nw().getDay()];
-const ts=()=>{const d=nw();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const tI=s=>{if(!s)s=ts();const d=new Date(s+'T00:00:00');return isNaN(d)?s:`${HR[d.getDay()]}, ${d.getDate()} ${BL[d.getMonth()]} ${d.getFullYear()}`};
-const js=()=>{const d=nw();return`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`};
+const DAY  = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const MON  = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const now  = () => new Date();
+const today= () => DAY[now().getDay()];
+const tStr = () => { const d=now(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const tLong= (s) => { if(!s)s=tStr(); const d=new Date(s+'T00:00:00'); return isNaN(d)?s:`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const tTime= () => { const d=now(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`; };
+const getMK= id => { let r=null; [5,7].forEach(s=>JDW[s].forEach(j=>{if(j.id===id)r={...j,sem:s}})); return r; };
+const initials=n=>n?n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase():'?';
 
-const SL=t=>{document.getElementById('ltxt').textContent=t||'Memuat...';document.getElementById('ld').classList.add('show')};
-const HL=()=>document.getElementById('ld').classList.remove('show');
-function NT(m,t){const o=document.querySelector('.ntf');if(o)o.remove();const n=document.createElement('div');n.className=`ntf n${t||'i'}`;n.innerHTML=`<span>${{o:'✅',e:'❌',i:'ℹ️'}[t]||'ℹ️'}</span> ${m}`;document.body.appendChild(n);setTimeout(()=>{n.style.opacity='0';setTimeout(()=>n.remove(),300)},3500)}
-const OM=id=>document.getElementById(id).classList.add('show');
-const CM=id=>document.getElementById(id).classList.remove('show');
-document.querySelectorAll('.mbg').forEach(o=>{o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('show')})});
+// ════════════════════════════════════════
+// UI HELPERS
+// ════════════════════════════════════════
+const SL = t => { document.getElementById('loadingText').textContent=t||'Memuat...'; document.getElementById('loading').classList.add('show'); };
+const HL = () => document.getElementById('loading').classList.remove('show');
+const OM = id => document.getElementById(id).classList.add('show');
+const CM = id => document.getElementById(id).classList.remove('show');
 
-async function $A(p){const u=new URL(API);Object.entries(p).forEach(([k,v])=>u.searchParams.append(k,v));try{const r=await fetch(u.toString());return await r.json()}catch(e){return{success:false,message:'Gagal terhubung. Periksa koneksi internet.'}}}
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if(e.target===el) el.classList.remove('show'); });
+});
 
-// STATE
-let CR=null,CU=null,LR='m',rstT=null;
-
-// ================================================================
-// LOGIN & REGISTER
-// ================================================================
-function swRole(r,btn){
-  document.querySelectorAll('.ltab').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  ['m','d','a'].forEach(x=>document.getElementById('f'+x).style.display='none');
-  document.getElementById('fmr').style.display='none';
-  if(r==='m'){document.getElementById('fm').style.display='block';document.getElementById('loginInfo').style.display='block'}
-  else{document.getElementById('f'+r).style.display='block';document.getElementById('loginInfo').style.display='block'}
-  document.getElementById('lerr').classList.remove('show');
-  LR=r;
+function NT(msg, type='inf') {
+  document.querySelector('.ntf')?.remove();
+  const icons = { ok:'fa-check-circle', er:'fa-circle-exclamation', inf:'fa-circle-info' };
+  const n = document.createElement('div');
+  n.className = `ntf ${type}`;
+  n.innerHTML = `<i class="fa-solid ${icons[type]||icons.inf} ntf-icon"></i><span>${msg}</span>`;
+  document.body.appendChild(n);
+  setTimeout(() => { n.style.opacity='0'; n.style.transform='translateX(60px)'; setTimeout(()=>n.remove(),300); }, 3500);
 }
 
-function showRegister(){
-  document.getElementById('fm').style.display='none';
-  document.getElementById('fmr').style.display='block';
-  document.getElementById('loginTabs').style.display='none';
-  document.getElementById('loginInfo').style.display='none';
-  document.getElementById('lerr').classList.remove('show');
-}
-function showLogin(){
-  document.getElementById('fm').style.display='block';
-  document.getElementById('fmr').style.display='none';
-  document.getElementById('loginTabs').style.display='flex';
-  document.getElementById('loginInfo').style.display='block';
-  document.getElementById('lerr').classList.remove('show');
-}
-
-async function loadLoginData(){
-  SL('Memuat data...');
-  try{
-    const dr=await $A({action:'get_dosen'});
-    const ds=document.getElementById('ldid');
-    ds.innerHTML='<option value="">-- Pilih Nama Dosen --</option>';
-    if(dr.success)dr.data.forEach(d=>ds.innerHTML+=`<option value="${d.id}">${d.nama}</option>`);
-  }catch(e){}
-  HL();
-}
-
-async function doRegister(){
-  const el=document.getElementById('lerr');el.classList.remove('show');
-  const nim=document.getElementById('rnim').value.trim();
-  const nama=document.getElementById('rnama').value.trim();
-  const sem=document.getElementById('rsem').value;
-  const hp=document.getElementById('rhp').value.trim();
-  const pw=document.getElementById('rpw').value;
-  const pwc=document.getElementById('rpwc').value;
-  if(!nim||!nama||!pw){el.textContent='❌ NIM, Nama, dan Password wajib diisi!';el.classList.add('show');return}
-  if(pw.length<4){el.textContent='❌ Password minimal 4 karakter!';el.classList.add('show');return}
-  if(pw!==pwc){el.textContent='❌ Konfirmasi password tidak cocok!';el.classList.add('show');return}
-
-  const btn=document.getElementById('btnReg');
-  btn.disabled=true;btn.textContent='⏳ Mengirim...';
-  const res=await $A({action:'register_mhs',nim,nama,semester:sem,hp,password:pw});
-  btn.disabled=false;btn.textContent='📨 KIRIM REGISTRASI';
-
-  if(res.success){
-    NT(res.message,'o');
-    showLogin();
-    document.getElementById('lnim').value=nim;
-    // Clear form
-    ['rnim','rnama','rhp','rpw','rpwc'].forEach(id=>document.getElementById(id).value='');
-  }else{
-    el.textContent='❌ '+res.message;el.classList.add('show');
+async function $A(params) {
+  const url = new URL(API);
+  Object.entries(params).forEach(([k,v]) => url.searchParams.append(k, v));
+  try {
+    const res = await fetch(url.toString());
+    return await res.json();
+  } catch(e) {
+    return { success: false, message: 'Gagal terhubung. Periksa koneksi internet.' };
   }
 }
 
-async function doLogin(){
-  const el=document.getElementById('lerr');el.classList.remove('show');
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+let CR=null, CU=null, LR='m';
+let clockInt=null;
+
+function startClock() {
+  if(clockInt) clearInterval(clockInt);
+  const tick = () => {
+    document.querySelectorAll('[data-clock]').forEach(el => el.textContent = tTime());
+    document.querySelectorAll('[data-date]').forEach(el => el.textContent = tLong());
+  };
+  tick(); clockInt = setInterval(tick, 1000);
+}
+
+// ════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════
+function swRole(r, btn) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['formMhs','formReg','formDsn','formAdm'].forEach(id => document.getElementById(id).style.display='none');
+  const map = { m:'formMhs', d:'formDsn', a:'formAdm' };
+  if(map[r]) document.getElementById(map[r]).style.display='block';
+  clearAuthErr();
+  LR = r;
+}
+
+function showRegister() {
+  document.getElementById('formMhs').style.display = 'none';
+  document.getElementById('formReg').style.display = 'block';
+  document.getElementById('roleSwitcher').style.display = 'none';
+  document.getElementById('authTitle').textContent = 'Pendaftaran Mahasiswa';
+  document.getElementById('authSubtitle').textContent = 'Isi data dengan benar. Akun perlu disetujui admin.';
+  clearAuthErr();
+}
+
+function showLogin() {
+  document.getElementById('formReg').style.display = 'none';
+  document.getElementById('formMhs').style.display = 'block';
+  document.getElementById('roleSwitcher').style.display = 'flex';
+  document.getElementById('authTitle').textContent = 'Masuk ke Akun Anda';
+  document.getElementById('authSubtitle').textContent = 'Pilih role dan masukkan kredensial Anda';
+  clearAuthErr();
+}
+
+function clearAuthErr() {
+  const el = document.getElementById('authErr');
+  el.classList.remove('show');
+}
+
+function showAuthErr(msg) {
+  const el = document.getElementById('authErr');
+  document.getElementById('authErrMsg').textContent = msg;
+  el.classList.add('show');
+}
+
+async function loadLoginData() {
+  SL('Memuat data...');
+  try {
+    const dr = await $A({ action: 'get_dosen' });
+    const sel = document.getElementById('lDid');
+    sel.innerHTML = '<option value="">— Pilih Nama Dosen —</option>';
+    if(dr.success) dr.data.forEach(d => sel.innerHTML += `<option value="${d.id}">${d.nama}</option>`);
+  } catch(e) { console.error(e); }
+  HL();
+}
+
+async function doRegister() {
+  clearAuthErr();
+  const nim   = document.getElementById('rNim').value.trim();
+  const nama  = document.getElementById('rNama').value.trim();
+  const sem   = document.getElementById('rSem').value;
+  const hp    = document.getElementById('rHp').value.trim();
+  const pw    = document.getElementById('rPw').value;
+  const pwc   = document.getElementById('rPwC').value;
+
+  if(!nim||!nama||!pw) { showAuthErr('NIM, Nama, dan Password wajib diisi'); return; }
+  if(pw.length < 4)    { showAuthErr('Password minimal 4 karakter'); return; }
+  if(pw !== pwc)        { showAuthErr('Konfirmasi password tidak cocok'); return; }
+
+  const btn = document.getElementById('btnReg');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+
+  const res = await $A({ action:'register_mhs', nim, nama, semester:sem, hp, password:pw });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran';
+
+  if(res.success) {
+    NT(res.message, 'ok');
+    showLogin();
+    document.getElementById('lNim').value = nim;
+    ['rNim','rNama','rHp','rPw','rPwC'].forEach(id => document.getElementById(id).value='');
+  } else {
+    showAuthErr(res.message);
+  }
+}
+
+async function doLogin() {
+  clearAuthErr();
   let res;
-  try{
-    if(LR==='m'){
-      const nim=document.getElementById('lnim').value.trim();
-      const pw=document.getElementById('lmpw').value;
-      if(!nim||!pw){el.textContent='❌ Masukkan NIM dan Password!';el.classList.add('show');return}
-      SL('Login...');
-      res=await $A({action:'login_mhs',nim,password:pw});
-    }else if(LR==='d'){
-      const id=document.getElementById('ldid').value;
-      const pw=document.getElementById('ldpw').value;
-      if(!id||!pw){el.textContent='❌ Pilih nama dan masukkan password!';el.classList.add('show');return}
-      SL('Login...');
-      res=await $A({action:'login_dosen',id,password:pw});
-    }else{
-      const u=document.getElementById('lau').value;
-      const p=document.getElementById('lap').value;
-      if(!u||!p){el.textContent='❌ Masukkan username dan password!';el.classList.add('show');return}
-      SL('Login...');
-      res=await $A({action:'login_admin',username:u,password:p});
+
+  try {
+    if(LR === 'm') {
+      const nim = document.getElementById('lNim').value.trim();
+      const pw  = document.getElementById('lMpw').value;
+      if(!nim||!pw) { showAuthErr('Masukkan NIM dan Password'); return; }
+      SL('Memverifikasi...');
+      res = await $A({ action:'login_mhs', nim, password:pw });
+
+    } else if(LR === 'd') {
+      const id = document.getElementById('lDid').value;
+      const pw = document.getElementById('lDpw').value;
+      if(!id||!pw) { showAuthErr('Pilih nama dan masukkan password'); return; }
+      SL('Memverifikasi...');
+      res = await $A({ action:'login_dosen', id, password:pw });
+
+    } else {
+      const u = document.getElementById('lAu').value.trim();
+      const p = document.getElementById('lAp').value;
+      if(!u||!p) { showAuthErr('Masukkan username dan password'); return; }
+      SL('Memverifikasi...');
+      res = await $A({ action:'login_admin', username:u, password:p });
     }
+
     HL();
-    if(res.success){
-      CU=res.user;CR=CU.role;
-      if(CR==='dosen'){CU.mkIds=res.user.mkIds||[];CU.mkList=CU.mkIds.map(id=>getMK(id)).filter(Boolean)}
-      document.getElementById('lp').style.display='none';
-      document.getElementById('app').classList.add('show');
+
+    if(res.success) {
+      CU = res.user; CR = CU.role;
+      if(CR === 'dosen') {
+        CU.mkIds  = res.user.mkIds || [];
+        CU.mkList = CU.mkIds.map(id => getMK(id)).filter(Boolean);
+      }
+      document.getElementById('authPage').style.display = 'none';
+      document.getElementById('appShell').classList.add('show');
       buildApp();
-      NT('Selamat datang, '+CU.nama,'o');
-    }else{el.textContent='❌ '+res.message;el.classList.add('show')}
-  }catch(e){HL();el.textContent='❌ Koneksi gagal';el.classList.add('show')}
+      NT(`Selamat datang, ${CU.nama}`, 'ok');
+    } else {
+      showAuthErr(res.message);
+    }
+  } catch(e) {
+    HL();
+    showAuthErr('Terjadi kesalahan. Coba lagi.');
+  }
 }
 
-function doLogout(){if(!confirm('Yakin logout?'))return;CR=null;CU=null;document.getElementById('lp').style.display='flex';document.getElementById('app').classList.remove('show');['lmpw','ldpw','lap'].forEach(id=>document.getElementById(id).value='')}
-
-// ================================================================
-// BUILD APP
-// ================================================================
-function buildApp(){
-  const ic={mahasiswa:'👨‍🎓',dosen:'👨‍🏫',admin:'🔐'};
-  document.getElementById('badgeIcon').textContent=ic[CR]||'👤';
-  document.getElementById('badgeName').textContent=CU.nama;
-  if(CR==='mahasiswa')buildMhs();
-  else if(CR==='dosen')buildDsn();
-  else buildAdm();
-  setInterval(()=>{document.querySelectorAll('.clk').forEach(e=>e.textContent=js());document.querySelectorAll('.dtl').forEach(e=>e.textContent=tI())},1000);
+function doLogout() {
+  if(!confirm('Yakin ingin keluar?')) return;
+  if(clockInt) clearInterval(clockInt);
+  CR = null; CU = null;
+  document.getElementById('authPage').style.display = 'flex';
+  document.getElementById('appShell').classList.remove('show');
+  ['lMpw','lDpw','lAp'].forEach(id => document.getElementById(id).value='');
 }
 
-function GP(n,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));document.getElementById('pg-'+n).classList.add('on');if(b)b.classList.add('on');const A={mAbs:initMhsAbs,mRwt:loadRwt,mJdw:()=>rJdw(parseInt(CU.semester)||5),dDash:initDsnDash,dRkp:()=>fillDsnMK('dRkpMK'),dInp:()=>fillDsnMK('dInpMK'),dJdw:()=>rJdw(5),aDash:initAdmDash,aPend:loadPending,aMhs:admLoadMhs,aDsn:admLoadDsn,aJdw:()=>rJdw(5)};if(A[n])A[n]()}
+// ════════════════════════════════════════
+// BUILD APP SHELL
+// ════════════════════════════════════════
+function buildApp() {
+  const roleIcon = { mahasiswa:'fa-user-graduate', dosen:'fa-chalkboard-user', admin:'fa-shield-halved' };
+  const roleName = { mahasiswa:'Mahasiswa', dosen:'Dosen', admin:'Admin' };
 
-function rJdw(sem){const c=document.getElementById('jdwFull');if(!c)return;let h=`<h3 style="margin-bottom:10px;color:var(--pd)">📖 Semester ${sem} Non Reguler</h3>`;JDW[sem].forEach((j,i)=>{const t=j.hari===hi();h+=`<div class="ji ${t?'now':''}"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><div class="jn">${i+1}. ${j.mk}</div><span class="jsks">${j.sks} SKS</span></div><div class="jd" style="margin-top:4px"><span>📅 ${j.hari}</span><span>🕐 ${j.jam}</span><span>💻 ${j.media}</span></div>${t?'<div style="margin-top:4px;font-size:.78em;color:var(--ok)"><span class="dot g"></span>Hari Ini</div>':''}</div>`});c.innerHTML=h}
+  document.getElementById('uAvatar').textContent = initials(CU.nama);
+  document.getElementById('uName').textContent   = CU.nama;
+  document.getElementById('uRole').textContent   = roleName[CR] || CR;
 
-function openPwMod(){['pwOld','pwNew','pwConf'].forEach(id=>document.getElementById(id).value='');OM('mdPw')}
-async function doChangePw(){const o=document.getElementById('pwOld').value,n=document.getElementById('pwNew').value,c=document.getElementById('pwConf').value;if(!o||!n){NT('Lengkapi semua field!','e');return}if(n.length<4){NT('Password minimal 4 karakter!','e');return}if(n!==c){NT('Konfirmasi tidak cocok!','e');return}SL('Menyimpan...');let r;if(CR==='mahasiswa')r=await $A({action:'change_password_mhs',nim:CU.nim,old_password:o,new_password:n});else if(CR==='dosen')r=await $A({action:'change_password_dosen',id:CU.id,old_password:o,new_password:n});HL();if(r&&r.success){CM('mdPw');NT(r.message,'o')}else NT(r?r.message:'Gagal','e')}
+  if(CR === 'mahasiswa')  buildMhs();
+  else if(CR === 'dosen') buildDsn();
+  else                     buildAdm();
 
-// ================================================================
+  startClock();
+}
+
+function GP(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const pg = document.getElementById('pg-'+name);
+  if(pg) pg.classList.add('active');
+  if(btn) btn.classList.add('active');
+
+  const actions = {
+    mAbs:   initMhsAbs,
+    mRwt:   loadRwt,
+    mJdw:   ()=>renderJdw(parseInt(CU.semester)||5),
+    dDash:  initDsnDash,
+    dRkp:   ()=>fillDsnMKSel('selDRkp'),
+    dInp:   ()=>fillDsnMKSel('selDInp'),
+    dJdw:   ()=>renderJdw(5),
+    aDash:  initAdmDash,
+    aPend:  loadPending,
+    aMhs:   admLoadMhs,
+    aDsn:   admLoadDsn,
+    aRkp:   ()=>{},
+    aJdw:   ()=>renderJdw(5),
+  };
+  if(actions[name]) actions[name]();
+}
+
+// Password modal
+function openPwModal() {
+  ['pwOld','pwNew','pwConf'].forEach(id => document.getElementById(id).value='');
+  OM('mdPw');
+}
+async function doChangePw() {
+  const o=document.getElementById('pwOld').value, n=document.getElementById('pwNew').value, c=document.getElementById('pwConf').value;
+  if(!o||!n) { NT('Lengkapi semua field','er'); return; }
+  if(n.length<4) { NT('Password minimal 4 karakter','er'); return; }
+  if(n!==c) { NT('Konfirmasi tidak cocok','er'); return; }
+  SL('Menyimpan...');
+  let res;
+  if(CR==='mahasiswa') res=await $A({action:'change_password_mhs',nim:CU.nim,old_password:o,new_password:n});
+  else if(CR==='dosen') res=await $A({action:'change_password_dosen',id:CU.id,old_password:o,new_password:n});
+  HL();
+  if(res?.success) { CM('mdPw'); NT(res.message,'ok'); }
+  else NT(res?.message||'Gagal','er');
+}
+
+// Render Jadwal
+function renderJdw(sem) {
+  const c = document.getElementById('jdwContainer');
+  if(!c) return;
+  let h = `<div style="font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-soft);margin-bottom:14px">Semester ${sem} Non Reguler</div>`;
+  JDW[sem].forEach((j,i) => {
+    const isT = j.hari === today();
+    h += `<div class="schedule-item ${isT?'today':''}">
+      <div class="schedule-dot ${isT?'active':''}"></div>
+      <div class="schedule-content">
+        <div class="schedule-name">${i+1}. ${j.mk}</div>
+        <div class="schedule-meta">
+          <span><i class="fa-solid fa-calendar-day"></i>${j.hari}</span>
+          <span><i class="fa-solid fa-clock"></i>${j.jam}</span>
+          <span><i class="fa-brands fa-youtube"></i>${j.media}</span>
+        </div>
+      </div>
+      <div class="sks-badge">${j.sks} SKS</div>
+    </div>`;
+  });
+  c.innerHTML = h;
+}
+
+// ════════════════════════════════════════
 // MAHASISWA
-// ================================================================
-function buildMhs(){
-  document.getElementById('navBar').innerHTML=`
-    <button class="nb on" onclick="GP('mAbs',this)"><span>✅</span><span class="nt">Absensi</span></button>
-    <button class="nb" onclick="GP('mRwt',this)"><span>📋</span><span class="nt">Riwayat</span></button>
-    <button class="nb" onclick="GP('mJdw',this)"><span>📅</span><span class="nt">Jadwal</span></button>
-    <button class="nb" onclick="GP('mPrf',this)"><span>👤</span><span class="nt">Profil</span></button>`;
-  document.getElementById('mainArea').innerHTML=`
-    <div id="pg-mAbs" class="pg on">
-      <div class="hero"><div style="font-size:.8em;opacity:.7;position:relative">⏰ Waktu Sekarang</div><div class="ck clk" style="position:relative"></div><div class="dt dtl" style="position:relative"></div><div class="hl" style="position:relative">Halo, <b>${CU.nama}</b> — Semester ${CU.semester}</div></div>
-      <div class="cd"><div class="ch gr">📝 Isi Absensi</div><div class="cb"><div class="fg"><label>📖 Mata Kuliah</label><select class="fc" id="mkSel" onchange="onMK()"><option value="">-- Pilih --</option></select></div><div id="absF"></div></div></div>
-      <div class="cd"><div class="ch gd"><span class="dot g"></span> Jadwal Hari Ini</div><div class="cb" id="todayJ"></div></div>
+// ════════════════════════════════════════
+function buildMhs() {
+  document.getElementById('navBar').innerHTML = `
+    <button class="nav-item active" onclick="GP('mAbs',this)"><i class="fa-solid fa-clipboard-check"></i><span class="nav-text">Absensi</span></button>
+    <button class="nav-item" onclick="GP('mRwt',this)"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-text">Riwayat</span></button>
+    <button class="nav-item" onclick="GP('mJdw',this)"><i class="fa-solid fa-calendar-days"></i><span class="nav-text">Jadwal</span></button>
+    <button class="nav-item" onclick="GP('mPrf',this)"><i class="fa-solid fa-circle-user"></i><span class="nav-text">Profil</span></button>`;
+
+  document.getElementById('mainContent').innerHTML = `
+    <!-- ABSENSI -->
+    <div id="pg-mAbs" class="page active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="hero-time" data-clock>--:--:--</div>
+          <div class="hero-date" data-date></div>
+          <div class="hero-greeting" style="margin-top:10px">Halo, <strong>${CU.nama}</strong> — Semester ${CU.semester}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:20px">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="ch-icon ch-ruby"><i class="fa-solid fa-clipboard-check"></i></div>Isi Absensi</div>
+            </div>
+            <div class="card-body">
+              <div class="fg"><label>Pilih Mata Kuliah</label>
+                <div class="input-wrap"><select class="fc" id="mkSel" onchange="onMKChange()" style="padding-left:42px"><option value="">— Pilih Mata Kuliah —</option></select><i class="fa-solid fa-book-open input-icon"></i></div>
+              </div>
+              <div id="absForm"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><div class="ch-icon ch-gold"><i class="fa-solid fa-sun"></i></div>Jadwal Hari Ini</div>
+            </div>
+            <div class="card-body" id="todayCard" style="padding:14px"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div id="pg-mRwt" class="pg"><div class="cd"><div class="ch bl">📋 Riwayat Absensi</div><div class="cb" id="rwtA"></div></div></div>
-    <div id="pg-mJdw" class="pg"><div class="cd"><div class="ch gr">📅 Jadwal Kuliah</div><div class="cb"><div class="bg" style="margin-bottom:14px"><button class="btn btn-pr btn-sm" onclick="rJdw(5)">Sem 5</button><button class="btn btn-in btn-sm" onclick="rJdw(7)">Sem 7</button></div><div id="jdwFull"></div></div></div></div>
-    <div id="pg-mPrf" class="pg"><div class="cd"><div class="ch pp">👤 Profil Saya</div><div class="cb"><div class="pcard"><div class="plbl">Nama</div><div class="pval">${CU.nama}</div></div><div class="pcard"><div class="plbl">NIM</div><div class="pval">${CU.nim}</div></div><div class="pcard"><div class="plbl">Semester</div><div class="pval">Semester ${CU.semester}</div></div><div class="pcard"><div class="plbl">HP</div><div class="pval">${CU.hp||'-'}</div></div><hr class="sep"><button class="btn btn-pp btn-sm" onclick="openPwMod()">🔑 Ganti Password</button></div></div></div>`;
-  initMhsAbs();rJdw(parseInt(CU.semester)||5);
+
+    <!-- RIWAYAT -->
+    <div id="pg-mRwt" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="ch-icon ch-in"><i class="fa-solid fa-clock-rotate-left"></i></div>Riwayat Absensi Saya</div>
+        </div>
+        <div class="card-body" id="rwtContent"></div>
+      </div>
+    </div>
+
+    <!-- JADWAL -->
+    <div id="pg-mJdw" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="ch-icon ch-gold"><i class="fa-solid fa-calendar-days"></i></div>Jadwal Kuliah</div>
+          <div class="btn-group" style="margin:0">
+            <button class="btn btn-ruby btn-sm" onclick="renderJdw(5)">Semester 5</button>
+            <button class="btn btn-ghost btn-sm" onclick="renderJdw(7)">Semester 7</button>
+          </div>
+        </div>
+        <div class="card-body"><div id="jdwContainer"></div></div>
+      </div>
+    </div>
+
+    <!-- PROFIL -->
+    <div id="pg-mPrf" class="page">
+      <div class="profile-hero">
+        <div class="profile-avatar-lg">${initials(CU.nama)}</div>
+        <div class="profile-hero-info">
+          <h3>${CU.nama}</h3>
+          <p>${CU.nim} · Semester ${CU.semester} · Hukum Ekonomi Syariah</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="profile-row"><div class="profile-row-icon"><i class="fa-solid fa-hashtag"></i></div><div><div class="profile-row-label">NIM</div><div class="profile-row-value">${CU.nim}</div></div></div>
+          <div class="profile-row"><div class="profile-row-icon"><i class="fa-solid fa-user"></i></div><div><div class="profile-row-label">Nama</div><div class="profile-row-value">${CU.nama}</div></div></div>
+          <div class="profile-row"><div class="profile-row-icon"><i class="fa-solid fa-layer-group"></i></div><div><div class="profile-row-label">Semester</div><div class="profile-row-value">Semester ${CU.semester} Non Reguler</div></div></div>
+          <div class="profile-row"><div class="profile-row-icon"><i class="fa-solid fa-phone"></i></div><div><div class="profile-row-label">No. HP</div><div class="profile-row-value">${CU.hp||'—'}</div></div></div>
+          <div style="margin-top:18px"><button class="btn btn-ghost" onclick="openPwModal()"><i class="fa-solid fa-key"></i> Ganti Password</button></div>
+        </div>
+      </div>
+    </div>`;
+
+  initMhsAbs();
+  renderJdw(parseInt(CU.semester)||5);
 }
 
-let mMK=null,mST=null;
+let mSelMK=null, mSelSt=null;
 
-async function initMhsAbs(){
-  const sem=parseInt(CU.semester),td=hi(),tMK=JDW[sem].filter(j=>j.hari===td);
-  SL('Memuat...');const tr=await $A({action:'get_today_absensi'});HL();
-  const my=(tr.success?tr.data:[]).filter(r=>r.nim===CU.nim);
-  const sel=document.getElementById('mkSel');if(!sel)return;
-  sel.innerHTML='<option value="">-- Pilih Mata Kuliah --</option>';
-  if(tMK.length>0)tMK.forEach(j=>{const d=my.find(r=>r.matkul_id===j.id);sel.innerHTML+=`<option value="${j.id}" ${d?'style="color:var(--ok)"':''}>${j.mk} | ${j.jam}${d?' ✅':''}</option>`});
-  else{sel.innerHTML+='<option disabled>⚠️ Tidak ada jadwal ('+td+')</option>';JDW[sem].forEach(j=>sel.innerHTML+=`<option value="${j.id}">${j.mk} (${j.hari})</option>`)}
-  document.getElementById('absF').innerHTML='';mMK=null;mST=null;
-  const tc=document.getElementById('todayJ');if(!tc)return;
-  if(!tMK.length){tc.innerHTML='<div style="text-align:center;padding:20px;color:var(--t3)">📭 Tidak ada jadwal hari ini ('+td+')</div>';return}
-  let h='';tMK.forEach(j=>{const d=my.find(r=>r.matkul_id===j.id);h+=`<div class="ji now"><div class="jn">${j.mk} <span class="jsks">${j.sks} SKS</span></div><div class="jd" style="margin-top:3px"><span>🕐 ${j.jam}</span></div>${d?`<div style="margin-top:4px;font-size:.82em">Status: <span class="badge bh">${d.status.toUpperCase()}</span></div>`:'<div style="margin-top:4px;font-size:.8em;color:var(--t3)">Belum absen</div>'}</div>`});tc.innerHTML=h;
+async function initMhsAbs() {
+  const sem = parseInt(CU.semester);
+  const td  = today();
+  const tMK = JDW[sem].filter(j => j.hari === td);
+
+  SL('Memuat jadwal...');
+  const tr = await $A({ action:'get_today_absensi' });
+  HL();
+  const my = (tr.success ? tr.data : []).filter(r => r.nim === CU.nim);
+
+  // Fill select
+  const sel = document.getElementById('mkSel');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">— Pilih Mata Kuliah —</option>';
+  if(tMK.length) {
+    tMK.forEach(j => {
+      const done = my.find(r => r.matkul_id===j.id);
+      sel.innerHTML += `<option value="${j.id}">${j.mk} | ${j.jam}${done?' ✅':''}</option>`;
+    });
+  } else {
+    sel.innerHTML += `<option disabled>⚠️ Tidak ada jadwal (${td})</option>`;
+    JDW[sem].forEach(j => sel.innerHTML += `<option value="${j.id}">${j.mk} (${j.hari})</option>`);
+  }
+  document.getElementById('absForm').innerHTML = '';
+  mSelMK=null; mSelSt=null;
+
+  // Today card
+  const tc = document.getElementById('todayCard');
+  if(!tc) return;
+  if(!tMK.length) {
+    tc.innerHTML = `<div class="empty-state" style="padding:24px 0"><i class="fa-solid fa-calendar-xmark"></i><h4>Tidak Ada Jadwal</h4><p>Hari ini (${td}) tidak ada perkuliahan</p></div>`;
+    return;
+  }
+  tc.innerHTML = tMK.map(j => {
+    const done = my.find(r => r.matkul_id===j.id);
+    return `<div class="schedule-item today" style="margin-bottom:8px">
+      <div class="schedule-dot active"></div>
+      <div class="schedule-content">
+        <div class="schedule-name" style="font-size:.84em">${j.mk}</div>
+        <div class="schedule-meta"><span><i class="fa-solid fa-clock"></i>${j.jam}</span></div>
+        ${done ? `<div style="margin-top:6px"><span class="badge b-ok"><i class="fa-solid fa-check"></i>${done.status.toUpperCase()}</span></div>` : '<div style="margin-top:5px;font-size:.74em;color:var(--ink-pale)">Belum absen</div>'}
+      </div>
+    </div>`;
+  }).join('');
 }
 
-async function onMK(){const id=document.getElementById('mkSel').value,f=document.getElementById('absF');if(!id){f.innerHTML='';mMK=null;return}mMK=getMK(id);mST=null;SL('Mengecek...');const r=await $A({action:'get_today_absensi',matkul_id:id});HL();const my=(r.success?r.data:[]).find(x=>x.nim===CU.nim);
-if(my){const sl={hadir:'HADIR ✅',izin:'IZIN 📋',sakit:'SAKIT 🏥'};f.innerHTML=`<div class="sucbox"><div class="sico">✅</div><h2>Sudah Absen!</h2><p>MK: <b>${mMK.mk}</b><br>Status: <b>${sl[my.status]||my.status}</b></p><div class="wkt">⏰ ${(my.waktu||'').split(' ')[1]||my.waktu} WIB</div></div><button class="btn btn-pr btn-bk" onclick="initMhsAbs()" style="margin-top:12px">🔄 Pilih MK Lain</button>`;return}
-f.innerHTML=`<div style="background:rgba(139,26,43,.04);border-left:4px solid var(--pr);border-radius:var(--r2);padding:14px;margin:12px 0"><div style="font-weight:700;color:var(--pd)">${mMK.mk}</div><div style="font-size:.82em;color:var(--t3)">📅 ${mMK.hari}, ${mMK.jam}</div></div><label style="font-weight:700;font-size:.86em;display:block;margin-bottom:8px">📌 Status Kehadiran:</label><div class="sopts"><label class="sopt" id="oH" onclick="pST('hadir')"><input type="radio" name="ms" value="hadir"><span class="se">✅</span>HADIR</label><label class="sopt" id="oI" onclick="pST('izin')"><input type="radio" name="ms" value="izin"><span class="se">📋</span>IZIN</label><label class="sopt" id="oS" onclick="pST('sakit')"><input type="radio" name="ms" value="sakit"><span class="se">🏥</span>SAKIT</label></div><button class="btn btn-ok btn-bk btn-lg" onclick="subAbs()" id="btnAbs">📨 KIRIM ABSENSI</button>`}
+async function onMKChange() {
+  const id = document.getElementById('mkSel').value;
+  const form = document.getElementById('absForm');
+  if(!id) { form.innerHTML=''; mSelMK=null; return; }
+  mSelMK = getMK(id); mSelSt=null;
 
-function pST(s){mST=s;document.querySelectorAll('.sopt').forEach(o=>o.className='sopt');document.getElementById({hadir:'oH',izin:'oI',sakit:'oS'}[s]).classList.add({hadir:'sh',izin:'si',sakit:'ss'}[s])}
+  SL('Mengecek status...');
+  const r = await $A({ action:'get_today_absensi', matkul_id:id });
+  HL();
+  const myRec = (r.success ? r.data : []).find(x => x.nim===CU.nim);
 
-async function subAbs(){if(!mMK){NT('Pilih MK!','e');return}if(!mST){NT('Pilih status!','e');return}const b=document.getElementById('btnAbs');b.disabled=true;b.textContent='⏳...';const r=await $A({action:'submit_absensi',nim:CU.nim,nama:CU.nama,semester:CU.semester,matkul_id:mMK.id,status:mST});b.disabled=false;b.textContent='📨 KIRIM ABSENSI';if(r.success){const sl={hadir:'HADIR ✅',izin:'IZIN 📋',sakit:'SAKIT 🏥'};document.getElementById('absF').innerHTML=`<div class="sucbox"><div class="sico">✅</div><h2>Berhasil!</h2><p><b>${CU.nama}</b><br>Status: <b>${sl[mST]}</b><br>MK: ${mMK.mk}</p><div class="wkt">⏰ ${r.waktu||js()} WIB</div></div><button class="btn btn-pr btn-bk" onclick="initMhsAbs()" style="margin-top:12px">🔄 MK Lain</button>`;NT('Absensi tersimpan!','o');initMhsAbs()}else NT(r.message||'Gagal!','e')}
+  if(myRec) {
+    const lbl = { hadir:'Hadir', izin:'Izin', sakit:'Sakit' };
+    form.innerHTML = `
+      <div class="success-state">
+        <span class="ss-icon">✅</span>
+        <h3>Absensi Sudah Tercatat!</h3>
+        <p>Status: <strong>${lbl[myRec.status]||myRec.status}</strong> untuk<br><strong>${mSelMK.mk}</strong></p>
+        <div class="success-time"><i class="fa-solid fa-clock"></i>${(myRec.waktu||'').split(' ')[1]||myRec.waktu} WIB</div>
+      </div>
+      <button class="btn btn-ghost btn-full" onclick="initMhsAbs()" style="margin-top:14px"><i class="fa-solid fa-rotate-left"></i> Pilih MK Lain</button>`;
+    return;
+  }
 
-async function loadRwt(){const c=document.getElementById('rwtA');if(!c)return;c.innerHTML='<p style="text-align:center;color:var(--t3)">⏳ Memuat...</p>';const r=await $A({action:'get_riwayat',nim:CU.nim});if(!r.success){c.innerHTML='<p style="color:var(--er)">Gagal</p>';return}const d=r.data;let hh=0,iz=0,sk=0;d.forEach(x=>{if(x.status==='hadir')hh++;else if(x.status==='izin')iz++;else if(x.status==='sakit')sk++});let h=`<div class="rgrid"><div class="rbox rh"><div class="rnum">${hh}</div><div class="rlbl">Hadir</div></div><div class="rbox ri"><div class="rnum">${iz}</div><div class="rlbl">Izin</div></div><div class="rbox rs"><div class="rnum">${sk}</div><div class="rlbl">Sakit</div></div></div>`;if(!d.length)h+='<div style="text-align:center;padding:20px;color:var(--t3)">📭 Belum ada riwayat</div>';else{h+='<div class="tw"><table><thead><tr><th>Tanggal</th><th>Mata Kuliah</th><th>Status</th></tr></thead><tbody>';d.forEach(x=>{const mk=getMK(x.matkul_id);const bc={hadir:'bh',izin:'bi',sakit:'bs'};h+=`<tr><td>${tI(x.tanggal)}</td><td>${mk?mk.mk:x.matkul_id}</td><td><span class="badge ${bc[x.status]||''}">${x.status.toUpperCase()}</span></td></tr>`});h+='</tbody></table></div>'}c.innerHTML=h}
+  form.innerHTML = `
+    <div class="mk-selected-box">
+      <div class="msb-name">${mSelMK.mk}</div>
+      <div class="msb-meta"><span><i class="fa-solid fa-calendar-day"></i>${mSelMK.hari}</span><span><i class="fa-solid fa-clock"></i>${mSelMK.jam}</span><span><i class="fa-solid fa-graduation-cap"></i>${mSelMK.sks} SKS</span></div>
+    </div>
+    <div style="font-size:.82em;font-weight:700;color:var(--ink-mid);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Status Kehadiran</div>
+    <div class="status-grid">
+      <div class="status-opt" id="optH" onclick="pickStatus('hadir')"><input type="radio" name="absSt" value="hadir"><span class="s-icon">✅</span><div class="s-label">HADIR</div></div>
+      <div class="status-opt" id="optI" onclick="pickStatus('izin')"><input type="radio" name="absSt" value="izin"><span class="s-icon">📋</span><div class="s-label">IZIN</div></div>
+      <div class="status-opt" id="optS" onclick="pickStatus('sakit')"><input type="radio" name="absSt" value="sakit"><span class="s-icon">🏥</span><div class="s-label">SAKIT</div></div>
+    </div>
+    <button class="btn btn-ruby btn-full btn-lg" onclick="submitAbsen()" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i> Kirim Absensi</button>`;
+}
 
-// ================================================================
+function pickStatus(s) {
+  mSelSt = s;
+  document.querySelectorAll('.status-opt').forEach(o => o.className='status-opt');
+  const cls = { hadir:'sel-hadir', izin:'sel-izin', sakit:'sel-sakit' };
+  document.getElementById({hadir:'optH',izin:'optI',sakit:'optS'}[s]).classList.add(cls[s]);
+}
+
+async function submitAbsen() {
+  if(!mSelMK) { NT('Pilih mata kuliah!','er'); return; }
+  if(!mSelSt) { NT('Pilih status kehadiran!','er'); return; }
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled=true; btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+  const res = await $A({ action:'submit_absensi', nim:CU.nim, nama:CU.nama, semester:CU.semester, matkul_id:mSelMK.id, status:mSelSt });
+  btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-paper-plane"></i> Kirim Absensi';
+  if(res.success) {
+    const lbl = { hadir:'Hadir', izin:'Izin', sakit:'Sakit' };
+    document.getElementById('absForm').innerHTML = `
+      <div class="success-state">
+        <span class="ss-icon">🎉</span>
+        <h3>Absensi Berhasil!</h3>
+        <p><strong>${CU.nama}</strong><br>Status: <strong>${lbl[mSelSt]}</strong><br>${mSelMK.mk}</p>
+        <div class="success-time"><i class="fa-solid fa-clock"></i>${res.waktu||tTime()} WIB</div>
+      </div>
+      <button class="btn btn-ghost btn-full" onclick="initMhsAbs()" style="margin-top:14px"><i class="fa-solid fa-rotate-left"></i> Absensi MK Lain</button>`;
+    NT('Absensi tersimpan!','ok');
+    initMhsAbs();
+  } else NT(res.message||'Gagal','er');
+}
+
+async function loadRwt() {
+  const c = document.getElementById('rwtContent');
+  if(!c) return;
+  c.innerHTML='<div style="text-align:center;padding:32px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.5em;color:var(--ruby)"></i></div>';
+  const res = await $A({ action:'get_riwayat', nim:CU.nim });
+  if(!res.success) { c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal memuat data</div>'; return; }
+  const d=res.data, h2=d.filter(x=>x.status==='hadir').length, iz=d.filter(x=>x.status==='izin').length, sk=d.filter(x=>x.status==='sakit').length;
+  let html = `<div class="rekap-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="rekap-box rh"><div class="rn">${h2}</div><div class="rl">Hadir</div></div>
+    <div class="rekap-box ri"><div class="rn">${iz}</div><div class="rl">Izin</div></div>
+    <div class="rekap-box rs"><div class="rn">${sk}</div><div class="rl">Sakit</div></div>
+  </div>`;
+  if(!d.length) { html+='<div class="empty-state"><i class="fa-solid fa-inbox"></i><h4>Belum Ada Riwayat</h4><p>Anda belum melakukan absensi</p></div>'; }
+  else {
+    html+=`<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Mata Kuliah</th><th>Status</th></tr></thead><tbody>`;
+    d.forEach(x=>{const mk=getMK(x.matkul_id);const bc={hadir:'b-ok',izin:'b-iz',sakit:'b-sk'};html+=`<tr><td>${tLong(x.tanggal)}</td><td style="font-size:.88em">${mk?mk.mk:x.matkul_id}</td><td><span class="badge ${bc[x.status]||''}">${x.status.toUpperCase()}</span></td></tr>`});
+    html+='</tbody></table></div>';
+  }
+  c.innerHTML=html;
+}
+
+// ════════════════════════════════════════
 // DOSEN
-// ================================================================
-function buildDsn(){
-  const mc=CU.mkList?CU.mkList.length:0;
-  document.getElementById('navBar').innerHTML=`<button class="nb on" onclick="GP('dDash',this)"><span>📊</span><span class="nt">Dashboard</span></button><button class="nb" onclick="GP('dRkp',this)"><span>📋</span><span class="nt">Rekap</span></button><button class="nb" onclick="GP('dInp',this)"><span>✅</span><span class="nt">Input Absensi</span></button><button class="nb" onclick="GP('dJdw',this)"><span>📅</span><span class="nt">Jadwal</span></button><button class="nb" onclick="GP('dPrf',this)"><span>👤</span><span class="nt">Profil</span></button>`;
-  const mkH=mc>0?CU.mkList.map(m=>`<li style="margin-bottom:4px">${m.mk} <span class="jsks">Sem ${m.sem}</span></li>`).join(''):'<li style="color:var(--er)">Belum ada MK di-assign</li>';
-  document.getElementById('mainArea').innerHTML=`
-    <div id="pg-dDash" class="pg on"><div class="hero"><div style="font-size:.8em;opacity:.7;position:relative">👨‍🏫 Dashboard</div><div class="ck clk" style="position:relative"></div><div class="dt dtl" style="position:relative"></div><div class="hl" style="position:relative"><b>${CU.nama}</b> | ${mc} MK</div></div><div id="dDC">Memuat...</div></div>
-    <div id="pg-dRkp" class="pg"><div class="cd"><div class="ch dk">📋 Rekap Kehadiran</div><div class="cb"><div class="fg"><label>Mata Kuliah</label><select class="fc" id="dRkpMK" onchange="dLdRkp()"><option value="">-- Pilih --</option></select></div><div id="dRkpA"></div></div></div></div>
-    <div id="pg-dInp" class="pg"><div class="cd"><div class="ch or">✅ Input Absensi</div><div class="cb"><div class="fg"><label>Mata Kuliah</label><select class="fc" id="dInpMK" onchange="dLdInp()"><option value="">-- Pilih --</option></select></div><div id="dInpA"></div></div></div></div>
-    <div id="pg-dJdw" class="pg"><div class="cd"><div class="ch gr">📅 Jadwal Kuliah</div><div class="cb"><div class="bg" style="margin-bottom:14px"><button class="btn btn-pr btn-sm" onclick="rJdw(5)">Sem 5</button><button class="btn btn-in btn-sm" onclick="rJdw(7)">Sem 7</button></div><div id="jdwFull"></div></div></div></div>
-    <div id="pg-dPrf" class="pg"><div class="cd"><div class="ch pp">👤 Profil</div><div class="cb"><div class="pcard"><div class="plbl">Nama</div><div class="pval">${CU.nama}</div></div><div class="pcard"><div class="plbl">HP</div><div class="pval">${CU.hp||'-'}</div></div><div class="pcard"><div class="plbl">MK Diampu (${mc})</div><div class="pval"><ul style="margin:6px 0 0 16px;font-size:.9em">${mkH}</ul></div></div><hr class="sep"><button class="btn btn-pp btn-sm" onclick="openPwMod()">🔑 Ganti Password</button></div></div></div>`;
-  fillDsnMK('dRkpMK');fillDsnMK('dInpMK');initDsnDash();rJdw(5);
-}
-
-function fillDsnMK(sid){const s=document.getElementById(sid);if(!s)return;s.innerHTML='<option value="">-- Pilih MK --</option>';if(!CU.mkList||!CU.mkList.length){s.innerHTML+='<option disabled style="color:var(--er)">⚠️ Belum ada MK</option>';return}CU.mkList.forEach(mk=>s.innerHTML+=`<option value="${mk.id}">${mk.mk} (Sem ${mk.sem} | ${mk.hari})</option>`)}
-
-async function initDsnDash(){const c=document.getElementById('dDC');if(!c)return;if(!CU.mkList||!CU.mkList.length){c.innerHTML='<div class="cd"><div class="ch rd">⚠️ Belum Ada MK</div><div class="cb"><p>Hubungi Admin untuk assign mata kuliah ke akun Anda.</p></div></div>';return}let h='<div class="cd"><div class="ch gd"><span class="dot g"></span>MK Diampu — '+tI()+'</div><div class="cb">';for(const mk of CU.mkList){let cnt=0;try{const r=await $A({action:'get_today_absensi',matkul_id:mk.id});cnt=r.success?r.data.length:0}catch(e){}const t=mk.hari===hi();h+=`<div class="ji ${t?'now':''}"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><div class="jn">${mk.mk}</div><span class="jsks">Sem ${mk.sem} | ${mk.sks} SKS</span></div><div class="jd" style="margin-top:4px"><span>📅 ${mk.hari}, ${mk.jam}</span></div>${t?`<div style="margin-top:4px;font-size:.82em"><span class="dot g"></span><b style="color:var(--ok)">${cnt}</b> sudah absen</div>`:''}</div>`}h+='</div></div>';c.innerHTML=h}
-
-async function dLdRkp(){const id=document.getElementById('dRkpMK').value,c=document.getElementById('dRkpA');if(!c)return;if(!id){c.innerHTML='';return}c.innerHTML='<p style="text-align:center;color:var(--t3)">⏳ Memuat...</p>';const mk=getMK(id);const[ar,mr]=await Promise.all([$A({action:'get_rekap',semester:String(mk.sem),matkul_id:id}),$A({action:'get_mahasiswa',semester:String(mk.sem)})]);if(!ar.success||!mr.success){c.innerHTML='<p style="color:var(--er)">Gagal</p>';return}const st=mr.data,ab=ar.data;let tH=0,tI2=0,tS=0;ab.forEach(r=>{if(r.status==='hadir')tH++;else if(r.status==='izin')tI2++;else if(r.status==='sakit')tS++});let h=`<h4 style="margin:12px 0 6px">${mk.mk}</h4><p style="font-size:.82em;color:var(--t3);margin-bottom:12px">${mk.hari}, ${mk.jam} | ${mk.sks} SKS</p><div class="rgrid"><div class="rbox rh"><div class="rnum">${tH}</div><div class="rlbl">Hadir</div></div><div class="rbox ri"><div class="rnum">${tI2}</div><div class="rlbl">Izin</div></div><div class="rbox rs"><div class="rnum">${tS}</div><div class="rlbl">Sakit</div></div></div><div class="tw"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>H</th><th>I</th><th>S</th><th>%</th></tr></thead><tbody>`;st.forEach((m,i)=>{const rc=ab.filter(r=>r.nim===m.nim);let mH=0,mI=0,mS=0;rc.forEach(r=>{if(r.status==='hadir')mH++;else if(r.status==='izin')mI++;else if(r.status==='sakit')mS++});const tot=mH+mI+mS,prs=tot>0?Math.round((mH/tot)*100):0,pc=prs>=75?'var(--ok)':prs>=50?'var(--wn)':'var(--er)';h+=`<tr><td>${i+1}</td><td style="font-size:.82em">${m.nim}</td><td>${m.nama}</td><td style="text-align:center;font-weight:700;color:var(--ok)">${mH}</td><td style="text-align:center;font-weight:700;color:var(--wn)">${mI}</td><td style="text-align:center;font-weight:700;color:var(--in)">${mS}</td><td style="text-align:center;font-weight:800;color:${pc}">${prs}%</td></tr>`});h+='</tbody></table></div><div class="ibox ylw" style="margin-top:10px">⚠️ Kehadiran &lt;75% tidak bisa UAS</div>';c.innerHTML=h}
-
-async function dLdInp(){const id=document.getElementById('dInpMK').value,c=document.getElementById('dInpA');if(!c)return;if(!id){c.innerHTML='';return}c.innerHTML='<p style="text-align:center;color:var(--t3)">⏳ Memuat...</p>';const mk=getMK(id);const[mr,tr]=await Promise.all([$A({action:'get_mahasiswa',semester:String(mk.sem)}),$A({action:'get_today_absensi',matkul_id:id})]);if(!mr.success){c.innerHTML='<p style="color:var(--er)">Gagal</p>';return}const td=tr.success?tr.data:[];let h=`<h4 style="margin:12px 0 4px">${mk.mk}</h4><p style="font-size:.82em;color:var(--t3);margin-bottom:12px">${mk.hari}, ${mk.jam} | Sem ${mk.sem}</p><div class="ibox ylw" style="margin-bottom:12px">Set status lalu klik <b>💾 Simpan Semua</b></div><div class="tw"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Status</th></tr></thead><tbody>`;mr.data.forEach((m,i)=>{const ex=td.find(r=>r.nim===m.nim),cur=ex?ex.status:'';h+=`<tr><td>${i+1}</td><td style="font-size:.82em">${m.nim}</td><td>${m.nama}</td><td>${ex?`<span class="badge bh">✓ ${cur.toUpperCase()}</span>`:`<select class="fc" id="inp_${m.nim}" style="padding:5px 8px;font-size:.85em"><option value="">--</option><option value="hadir">✅ Hadir</option><option value="izin">📋 Izin</option><option value="sakit">🏥 Sakit</option><option value="alpha">❌ Alpha</option></select>`}</td></tr>`});h+=`</tbody></table></div><div class="bg" style="margin-top:14px"><button class="btn btn-ok btn-sm" onclick="dSaveInp('${id}',${mk.sem})">💾 Simpan Semua</button><button class="btn btn-wn btn-sm" onclick="dSetAll('hadir')">✅ Semua Hadir</button></div>`;c.innerHTML=h}
-
-function dSetAll(st){document.querySelectorAll('select[id^="inp_"]').forEach(s=>{if(!s.disabled)s.value=st});NT('Semua diset '+st.toUpperCase(),'i')}
-
-async function dSaveInp(mkId,sem){SL('Menyimpan...');const mr=await $A({action:'get_mahasiswa',semester:String(sem)});if(!mr.success){HL();NT('Gagal','e');return}const batch=[];mr.data.forEach(m=>{const sel=document.getElementById('inp_'+m.nim);if(sel&&sel.value)batch.push({nim:m.nim,nama:m.nama,semester:String(sem),matkul_id:mkId,pertemuan:'',status:sel.value})});if(!batch.length){HL();NT('Tidak ada data baru','e');return}const r=await $A({action:'submit_absensi_batch',data:JSON.stringify(batch)});HL();if(r.success){NT(r.message,'o');dLdInp()}else NT(r.message||'Gagal','e')}
-
-// ================================================================
-// ADMIN
-// ================================================================
-function buildAdm(){
+// ════════════════════════════════════════
+function buildDsn() {
+  const mc = CU.mkList?.length||0;
   document.getElementById('navBar').innerHTML=`
-    <button class="nb on" onclick="GP('aDash',this)"><span>📊</span><span class="nt">Dashboard</span></button>
-    <button class="nb" onclick="GP('aPend',this)"><span>⏳</span><span class="nt">Pending</span><span class="pending-badge" id="pendBadge" style="display:none">0</span></button>
-    <button class="nb" onclick="GP('aMhs',this)"><span>👨‍🎓</span><span class="nt">Mahasiswa</span></button>
-    <button class="nb" onclick="GP('aDsn',this)"><span>👨‍🏫</span><span class="nt">Dosen</span></button>
-    <button class="nb" onclick="GP('aRkp',this)"><span>📋</span><span class="nt">Rekap</span></button>
-    <button class="nb" onclick="GP('aJdw',this)"><span>📅</span><span class="nt">Jadwal</span></button>
-    <button class="nb" onclick="GP('aSet',this)"><span>⚙️</span><span class="nt">Setting</span></button>`;
-  document.getElementById('mainArea').innerHTML=`
-    <div id="pg-aDash" class="pg on"><div class="hero"><div style="font-size:.8em;opacity:.7;position:relative">🔐 Admin Panel</div><div class="ck clk" style="position:relative"></div><div class="dt dtl" style="position:relative"></div><div class="hl" style="position:relative">Kelola Sistem Absensi</div></div><div class="sgrid" id="admSt"></div><div class="cd"><div class="ch gd"><span class="dot g"></span>Aktivitas Hari Ini</div><div class="cb" id="admTd"></div></div></div>
-    <div id="pg-aPend" class="pg"><div class="cd"><div class="ch or">⏳ Pendaftaran Mahasiswa Menunggu Persetujuan</div><div class="cb" id="pendArea">Memuat...</div></div></div>
-    <div id="pg-aMhs" class="pg"><div class="cd"><div class="ch gr">👨‍🎓 Kelola Mahasiswa</div><div class="cb"><div class="fr"><div class="fg"><label>Semester</label><select class="fc" id="admMS" onchange="admLoadMhs()"><option value="5">Semester 5</option><option value="7">Semester 7</option></select></div></div><div class="bg no-print"><button class="btn btn-pr btn-sm" onclick="openAddMhs()">➕ Tambah</button><button class="btn btn-wn btn-sm" onclick="admRstAllPw()">🔄 Reset Semua PW</button></div><div id="mhsT" style="margin-top:14px"></div></div></div></div>
-    <div id="pg-aDsn" class="pg"><div class="cd"><div class="ch bl">👨‍🏫 Kelola Dosen & Assign MK</div><div class="cb"><div class="bg no-print"><button class="btn btn-pr btn-sm" onclick="openAddDsn()">➕ Tambah</button></div><div class="ibox grn" style="margin-top:10px">💡 Klik <b>📖 Assign MK</b> untuk memilih mata kuliah setiap dosen</div><div id="dsnT" style="margin-top:14px"></div></div></div></div>
-    <div id="pg-aRkp" class="pg"><div class="cd"><div class="ch dk">📊 Rekap Absensi</div><div class="cb"><div class="fr"><div class="fg"><label>Semester</label><select class="fc" id="rkS" onchange="admUpdRkMK()"><option value="">-- Pilih --</option><option value="5">Sem 5</option><option value="7">Sem 7</option></select></div><div class="fg"><label>Mata Kuliah</label><select class="fc" id="rkM"><option value="">-- Pilih --</option></select></div></div><div class="bg no-print"><button class="btn btn-pr btn-sm" onclick="admLdRkp()">📊 Tampilkan</button><button class="btn btn-in btn-sm" onclick="window.print()">🖨️ Cetak</button></div><div id="rkR" style="margin-top:14px"></div></div></div></div>
-    <div id="pg-aJdw" class="pg"><div class="cd"><div class="ch gr">📅 Jadwal Kuliah</div><div class="cb"><div class="bg" style="margin-bottom:14px"><button class="btn btn-pr btn-sm" onclick="rJdw(5)">Sem 5</button><button class="btn btn-in btn-sm" onclick="rJdw(7)">Sem 7</button></div><div id="jdwFull"></div></div></div></div>
-    <div id="pg-aSet" class="pg"><div class="cd"><div class="ch pp">🔑 Ganti Password Admin</div><div class="cb"><div class="fg"><label>Password Lama</label><input type="password" class="fc" id="aPwO"></div><div class="fg"><label>Password Baru</label><input type="password" class="fc" id="aPwN" placeholder="Min 4 karakter"></div><button class="btn btn-pr btn-sm" onclick="admChPw()">💾 Simpan</button></div></div><div class="cd"><div class="ch rd">⚠️ Reset Data Absensi</div><div class="cb"><p style="font-size:.85em;color:var(--t3);margin-bottom:10px">Hapus SEMUA absensi. Tidak bisa dibatalkan.</p><button class="btn btn-er btn-sm" onclick="admReset()">🗑️ Reset Semua</button></div></div></div>`;
-  initAdmDash();loadPending();rJdw(5);
+    <button class="nav-item active" onclick="GP('dDash',this)"><i class="fa-solid fa-gauge-high"></i><span class="nav-text">Dashboard</span></button>
+    <button class="nav-item" onclick="GP('dRkp',this)"><i class="fa-solid fa-chart-bar"></i><span class="nav-text">Rekap</span></button>
+    <button class="nav-item" onclick="GP('dInp',this)"><i class="fa-solid fa-clipboard-list"></i><span class="nav-text">Input Absensi</span></button>
+    <button class="nav-item" onclick="GP('dJdw',this)"><i class="fa-solid fa-calendar-days"></i><span class="nav-text">Jadwal</span></button>
+    <button class="nav-item" onclick="GP('dPrf',this)"><i class="fa-solid fa-circle-user"></i><span class="nav-text">Profil</span></button>`;
+
+  const mkListHtml = mc>0 ? CU.mkList.map(m=>`<div class="badge b-ruby" style="margin:2px;padding:6px 10px"><i class="fa-solid fa-book"></i> ${m.mk} <span style="opacity:.7">(Sem ${m.sem})</span></div>`).join('') : '<span style="color:var(--ink-pale);font-size:.82em">Belum ada MK yang di-assign</span>';
+
+  document.getElementById('mainContent').innerHTML=`
+    <div id="pg-dDash" class="page active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="hero-time" data-clock>--:--:--</div>
+          <div class="hero-date" data-date></div>
+          <div class="hero-greeting" style="margin-top:8px"><strong>${CU.nama}</strong> · ${mc} Mata Kuliah</div>
+        </div>
+      </div>
+      <div id="dsnDashContent"></div>
+    </div>
+    <div id="pg-dRkp" class="page">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-in"><i class="fa-solid fa-chart-bar"></i></div>Rekap Kehadiran</div></div>
+        <div class="card-body">
+          <div class="fg"><label>Pilih Mata Kuliah</label><div class="input-wrap"><select class="fc" id="selDRkp" onchange="dsnLoadRekap()" style="padding-left:42px"><option value="">— Pilih MK —</option></select><i class="fa-solid fa-book-open input-icon"></i></div></div>
+          <div id="dRkpContent"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pg-dInp" class="page">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-ok"><i class="fa-solid fa-clipboard-list"></i></div>Input Absensi</div></div>
+        <div class="card-body">
+          <div class="fg"><label>Pilih Mata Kuliah</label><div class="input-wrap"><select class="fc" id="selDInp" onchange="dsnLoadInput()" style="padding-left:42px"><option value="">— Pilih MK —</option></select><i class="fa-solid fa-book-open input-icon"></i></div></div>
+          <div id="dInpContent"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pg-dJdw" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="ch-icon ch-gold"><i class="fa-solid fa-calendar-days"></i></div>Jadwal Kuliah</div>
+          <div class="btn-group" style="margin:0"><button class="btn btn-ruby btn-sm" onclick="renderJdw(5)">Sem 5</button><button class="btn btn-ghost btn-sm" onclick="renderJdw(7)">Sem 7</button></div>
+        </div>
+        <div class="card-body"><div id="jdwContainer"></div></div>
+      </div>
+    </div>
+    <div id="pg-dPrf" class="page">
+      <div class="profile-hero">
+        <div class="profile-avatar-lg">${initials(CU.nama)}</div>
+        <div class="profile-hero-info"><h3>${CU.nama}</h3><p>Dosen Pengampu · ${mc} Mata Kuliah</p></div>
+      </div>
+      <div class="card"><div class="card-body">
+        <div class="profile-row"><div class="profile-row-icon"><i class="fa-solid fa-phone"></i></div><div><div class="profile-row-label">No. HP</div><div class="profile-row-value">${CU.hp||'—'}</div></div></div>
+        <div class="profile-row"><div class="profile-row-icon"><i class="fa-solid fa-book"></i></div><div><div class="profile-row-label">Mata Kuliah Diampu (${mc})</div><div class="profile-row-value" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">${mkListHtml}</div></div></div>
+        <div style="margin-top:18px"><button class="btn btn-ghost" onclick="openPwModal()"><i class="fa-solid fa-key"></i> Ganti Password</button></div>
+      </div></div>
+    </div>`;
+
+  fillDsnMKSel('selDRkp');
+  fillDsnMKSel('selDInp');
+  initDsnDash();
+  renderJdw(5);
 }
 
-async function initAdmDash(){SL('Memuat...');const r=await $A({action:'get_stats'});HL();if(r.success){const d=r.data;const st=document.getElementById('admSt');if(st)st.innerHTML=`<div class="sbox"><div class="si">👨‍🎓</div><div class="snum">${d.mahasiswa}</div><div class="slbl">Mahasiswa</div></div><div class="sbox"><div class="si">👨‍🏫</div><div class="snum">${d.dosen}</div><div class="slbl">Dosen</div></div><div class="sbox"><div class="si">📝</div><div class="snum">${d.total_absensi}</div><div class="slbl">Total Absensi</div></div><div class="sbox"><div class="si">⏳</div><div class="snum">${d.mahasiswa_pending}</div><div class="slbl">Pending</div></div>`;if(d.mahasiswa_pending>0){const pb=document.getElementById('pendBadge');if(pb){pb.style.display='inline';pb.textContent=d.mahasiswa_pending}}}
-const tc=document.getElementById('admTd');if(!tc)return;const td=hi();let th='',found=false;[5,7].forEach(sem=>{JDW[sem].filter(j=>j.hari===td).forEach(j=>{found=true;th+=`<div class="ji now"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><div class="jn">${j.mk}</div><span class="jsks">Sem ${sem}</span></div><div class="jd" style="margin-top:3px"><span>🕐 ${j.jam}</span></div></div>`})});tc.innerHTML=found?th:'<div style="text-align:center;padding:18px;color:var(--t3)">📭 Tidak ada jadwal hari ini ('+td+')</div>'}
+function fillDsnMKSel(selId) {
+  const sel = document.getElementById(selId);
+  if(!sel) return;
+  sel.innerHTML = '<option value="">— Pilih MK —</option>';
+  if(!CU.mkList?.length) { sel.innerHTML+='<option disabled>⚠️ Belum ada MK di-assign</option>'; return; }
+  CU.mkList.forEach(mk => sel.innerHTML+=`<option value="${mk.id}">${mk.mk} (Sem ${mk.sem} · ${mk.hari})</option>`);
+}
 
-// --- PENDING APPROVAL ---
-async function loadPending(){const c=document.getElementById('pendArea');if(!c)return;c.innerHTML='⏳ Memuat...';const r=await $A({action:'get_pending_mhs'});if(!r.success){c.innerHTML='Gagal';return}if(!r.data.length){c.innerHTML='<div style="text-align:center;padding:20px;color:var(--t3)">✅ Tidak ada pendaftaran yang menunggu persetujuan</div>';const pb=document.getElementById('pendBadge');if(pb)pb.style.display='none';return}
-let h=`<div class="ibox ylw" style="margin-bottom:14px">Ada <b>${r.total}</b> mahasiswa menunggu persetujuan</div><div class="tw"><table><thead><tr><th>NIM</th><th>Nama</th><th>Semester</th><th>HP</th><th>Aksi</th></tr></thead><tbody>`;
-r.data.forEach(m=>{h+=`<tr><td><b>${m.nim}</b></td><td>${m.nama}</td><td>Sem ${m.semester}</td><td>${m.hp||'-'}</td><td><button class="btn btn-ok btn-xs" onclick="doApprove('${m.nim}','${m.nama.replace(/'/g,"\\'")}')">✅ Setujui</button> <button class="btn btn-er btn-xs" onclick="doReject('${m.nim}','${m.nama.replace(/'/g,"\\'")}')">❌ Tolak</button></td></tr>`});
-h+='</tbody></table></div>';c.innerHTML=h;const pb=document.getElementById('pendBadge');if(pb){pb.style.display='inline';pb.textContent=r.total}}
-
-async function doApprove(nim,nama){if(!confirm(`Setujui akun ${nama} (${nim})?`))return;SL('Menyetujui...');const r=await $A({action:'approve_mhs',nim});HL();if(r.success){NT(r.message,'o');loadPending();initAdmDash();loadLoginData()}else NT(r.message,'e')}
-
-async function doReject(nim,nama){if(!confirm(`Tolak akun ${nama} (${nim})?`))return;SL('Menolak...');const r=await $A({action:'reject_mhs',nim});HL();if(r.success){NT(r.message,'o');loadPending();initAdmDash()}else NT(r.message,'e')}
-
-// --- MAHASISWA CRUD ---
-async function admLoadMhs(){const sem=document.getElementById('admMS').value,c=document.getElementById('mhsT');c.innerHTML='⏳ Memuat...';const r=await $A({action:'get_mahasiswa',semester:sem});if(!r.success){c.innerHTML='Gagal';return}if(!r.data.length){c.innerHTML='<div style="text-align:center;padding:20px;color:var(--t3)">📭 Belum ada data</div>';return}let h='<div class="tw"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>HP</th><th>Aksi</th></tr></thead><tbody>';r.data.forEach((m,i)=>{h+=`<tr><td>${i+1}</td><td><b style="font-size:.88em">${m.nim}</b></td><td>${m.nama}</td><td>${m.hp||'-'}</td><td><button class="btn btn-wn btn-xs" onclick="openEditMhs('${m.nim}','${m.nama.replace(/'/g,"\\'")}','${sem}','${m.hp||''}')">✏️</button> <button class="btn btn-er btn-xs" onclick="admDelMhs('${m.nim}','${m.nama.replace(/'/g,"\\'")}')">🗑️</button> <button class="btn btn-pp btn-xs" onclick="admRstPw('mhs','${m.nim}','${m.nama.replace(/'/g,"\\'")}')">🔑</button></td></tr>`});h+=`</tbody></table></div><p style="margin-top:8px;font-size:.78em;color:var(--t3)">Total: ${r.data.length}</p>`;c.innerHTML=h}
-
-function openAddMhs(){document.getElementById('mhsMode').value='add';document.getElementById('mdMhsTitle').textContent='➕ Tambah Mahasiswa';['mhsNim','mhsNama','mhsHp'].forEach(id=>document.getElementById(id).value='');document.getElementById('mhsNim').disabled=false;document.getElementById('mhsPw').value='123456';document.getElementById('mhsPwWrap').style.display='block';document.getElementById('mhsSem').value=document.getElementById('admMS').value;OM('mdMhs')}
-function openEditMhs(nim,nama,sem,hp){document.getElementById('mhsMode').value='edit';document.getElementById('mdMhsTitle').textContent='✏️ Edit Mahasiswa';document.getElementById('mhsNim').value=nim;document.getElementById('mhsNim').disabled=true;document.getElementById('mhsNama').value=nama;document.getElementById('mhsSem').value=sem;document.getElementById('mhsHp').value=hp;document.getElementById('mhsPwWrap').style.display='none';OM('mdMhs')}
-
-async function saveMhs(){const mode=document.getElementById('mhsMode').value;const nim=document.getElementById('mhsNim').value.trim(),nama=document.getElementById('mhsNama').value.trim();if(!nim||!nama){NT('NIM & Nama wajib!','e');return}SL('Menyimpan...');let r;if(mode==='add')r=await $A({action:'add_mahasiswa',nim,nama,semester:document.getElementById('mhsSem').value,hp:document.getElementById('mhsHp').value.trim(),password:document.getElementById('mhsPw').value.trim()||'123456'});else r=await $A({action:'edit_mahasiswa',nim,nama,semester:document.getElementById('mhsSem').value,hp:document.getElementById('mhsHp').value.trim()});HL();if(r.success){CM('mdMhs');admLoadMhs();loadLoginData();NT(r.message,'o')}else NT(r.message,'e')}
-
-async function admDelMhs(nim,nama){if(!confirm(`Hapus: ${nama} (${nim})?`))return;SL('...');const r=await $A({action:'delete_mahasiswa',nim});HL();if(r.success){admLoadMhs();loadLoginData();NT(r.message,'o')}else NT(r.message,'e')}
-async function admRstAllPw(){const sem=document.getElementById('admMS').value;if(!confirm(`Reset SEMUA password mahasiswa Sem ${sem} ke 123456?`))return;SL('Mereset...');const mr=await $A({action:'get_mahasiswa',semester:sem});if(mr.success)for(const m of mr.data)await $A({action:'reset_password_mhs',nim:m.nim});HL();NT('Semua PW direset!','o')}
-async function admRstPw(type,id,nama){if(!confirm(`Reset password ${nama}?`))return;SL('...');let r;if(type==='mhs')r=await $A({action:'reset_password_mhs',nim:id});else r=await $A({action:'reset_password_dosen',id});HL();NT(r.success?r.message:'Gagal',r.success?'o':'e')}
-
-// --- DOSEN CRUD + ASSIGN ---
-async function admLoadDsn(){const c=document.getElementById('dsnT');c.innerHTML='⏳ Memuat...';const r=await $A({action:'get_dosen'});if(!r.success){c.innerHTML='Gagal';return}if(!r.data.length){c.innerHTML='<div style="text-align:center;padding:20px;color:var(--t3)">📭 Belum ada data</div>';return}
-let h='<div class="tw"><table><thead><tr><th>ID</th><th>Nama</th><th>HP</th><th>MK Diampu</th><th>Aksi</th></tr></thead><tbody>';r.data.forEach(d=>{const mkD=d.mkIds&&d.mkIds.length>0?d.mkIds.map(id=>{const mk=getMK(id);return mk?`<span style="display:inline-block;background:#D4EDDA;color:#155724;padding:2px 8px;border-radius:8px;font-size:.72em;margin:1px;font-weight:700">${mk.mk.substring(0,18)}${mk.mk.length>18?'...':''}</span>`:''}).join(''):'<span style="color:var(--er);font-size:.78em">⚠️ Belum</span>';h+=`<tr><td><b>${d.id}</b></td><td>${d.nama}</td><td>${d.hp||'-'}</td><td style="max-width:200px">${mkD}</td><td><button class="btn btn-in btn-xs" onclick='openAssign("${d.id}","${d.nama.replace(/"/g,'\\"')}",${JSON.stringify(d.mkIds||[])})'>📖 Assign MK</button> <button class="btn btn-wn btn-xs" onclick="openEditDsn('${d.id}','${d.nama.replace(/'/g,"\\'")}','${d.hp||''}')">✏️</button> <button class="btn btn-er btn-xs" onclick="admDelDsn('${d.id}','${d.nama.replace(/'/g,"\\'")}')">🗑️</button> <button class="btn btn-pp btn-xs" onclick="admRstPw('dsn','${d.id}','${d.nama.replace(/'/g,"\\'")}')">🔑</button></td></tr>`});h+='</tbody></table></div>';c.innerHTML=h}
-
-function openAddDsn(){document.getElementById('dsnMode').value='add';document.getElementById('mdDsnTitle').textContent='➕ Tambah Dosen';['dsnId','dsnNama','dsnHp'].forEach(id=>document.getElementById(id).value='');document.getElementById('dsnId').disabled=false;document.getElementById('dsnPw').value='dosen123';document.getElementById('dsnPwWrap').style.display='block';OM('mdDsn')}
-function openEditDsn(id,nama,hp){document.getElementById('dsnMode').value='edit';document.getElementById('mdDsnTitle').textContent='✏️ Edit Dosen';document.getElementById('dsnId').value=id;document.getElementById('dsnId').disabled=true;document.getElementById('dsnNama').value=nama;document.getElementById('dsnHp').value=hp;document.getElementById('dsnPwWrap').style.display='none';OM('mdDsn')}
-
-async function saveDsn(){const mode=document.getElementById('dsnMode').value;const id=document.getElementById('dsnId').value.trim(),nama=document.getElementById('dsnNama').value.trim();if(!id||!nama){NT('ID & Nama wajib!','e');return}SL('Menyimpan...');let r;if(mode==='add')r=await $A({action:'add_dosen',id,nama,hp:document.getElementById('dsnHp').value.trim(),password:document.getElementById('dsnPw').value.trim()||'dosen123'});else r=await $A({action:'edit_dosen',id,nama,hp:document.getElementById('dsnHp').value.trim()});HL();if(r.success){CM('mdDsn');admLoadDsn();loadLoginData();NT(r.message,'o')}else NT(r.message,'e')}
-
-async function admDelDsn(id,nama){if(!confirm(`Hapus dosen: ${nama} (${id})?`))return;SL('...');const r=await $A({action:'delete_dosen',id});HL();if(r.success){admLoadDsn();loadLoginData();NT(r.message,'o')}else NT(r.message,'e')}
-
-// ASSIGN MK
-function openAssign(dsnId,dsnNama,currentMkIds){
-  document.getElementById('assignDsnId').value=dsnId;
-  document.getElementById('assignDsnNama').textContent='👨‍🏫 '+dsnNama;
-  document.getElementById('mdAssignTitle').textContent='📖 Assign MK — '+dsnNama;
-  const grid=document.getElementById('mkGrid');
+async function initDsnDash() {
+  const c = document.getElementById('dsnDashContent');
+  if(!c) return;
+  if(!CU.mkList?.length) {
+    c.innerHTML=`<div class="card"><div class="card-body"><div class="info-box ib-wn"><i class="fa-solid fa-triangle-exclamation"></i>Anda belum memiliki mata kuliah. Hubungi Admin untuk assign MK ke akun Anda.</div></div></div>`;
+    return;
+  }
+  c.innerHTML='<div class="card"><div class="card-header"><div class="card-title"><div class="ch-icon ch-gold"><i class="fa-solid fa-sun"></i></div>Mata Kuliah Diampu — '+tLong()+'</div></div><div class="card-body" id="mkCardWrap"><div style="text-align:center;padding:20px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div>';
+  const w=document.getElementById('mkCardWrap');
   let h='';
-  [5,7].forEach(sem=>{h+=`<div class="mk-sem">📚 Semester ${sem} Non Reguler</div>`;JDW[sem].forEach(j=>{const ck=currentMkIds.includes(j.id);h+=`<label class="mk-item ${ck?'checked':''}" id="mki-${j.id}" onclick="toggleMKChk('${j.id}',this)"><input type="checkbox" id="chk-${j.id}" value="${j.id}" ${ck?'checked':''}><div><div class="mkn">${j.mk}</div><div class="mkd">📅 ${j.hari}, ${j.jam} | ${j.sks} SKS</div></div></label>`})});
-  grid.innerHTML=h;OM('mdAssign');
+  for(const mk of CU.mkList){
+    let cnt=0;
+    try{const r=await $A({action:'get_today_absensi',matkul_id:mk.id});cnt=r.success?r.data.length:0}catch(e){}
+    const isT=mk.hari===today();
+    h+=`<div class="mk-card ${isT?'is-today':''}">
+      <div class="mk-card-left ${isT?'today-icon':''}"><i class="fa-solid ${isT?'fa-circle-dot':'fa-book'}"></i></div>
+      <div class="mk-card-body">
+        <div class="mk-card-name">${mk.mk}</div>
+        <div class="mk-card-meta"><span><i class="fa-solid fa-calendar-day"></i>${mk.hari}</span><span><i class="fa-solid fa-clock"></i>${mk.jam}</span><span><i class="fa-solid fa-layer-group"></i>Sem ${mk.sem} · ${mk.sks} SKS</span></div>
+      </div>
+      ${isT?`<div class="mk-card-right"><div class="absen-count">${cnt}</div><div class="absen-count-lbl">Sudah absen</div></div>`:''}
+    </div>`;
+  }
+  w.innerHTML=h||'<div class="empty-state"><i class="fa-solid fa-inbox"></i><h4>Tidak ada MK</h4></div>';
 }
 
-function toggleMKChk(id,el){const chk=document.getElementById('chk-'+id);if(event.target!==chk)chk.checked=!chk.checked;if(chk.checked)el.classList.add('checked');else el.classList.remove('checked')}
-function chkAllMK(v){document.querySelectorAll('#mkGrid input[type=checkbox]').forEach(chk=>{chk.checked=v;if(v)chk.closest('.mk-item').classList.add('checked');else chk.closest('.mk-item').classList.remove('checked')})}
+async function dsnLoadRekap(){
+  const id=document.getElementById('selDRkp')?.value, c=document.getElementById('dRkpContent');
+  if(!c)return; if(!id){c.innerHTML='';return}
+  c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4em;color:var(--ruby)"></i></div>';
+  const mk=getMK(id);
+  const[ar,mr]=await Promise.all([$A({action:'get_rekap',semester:String(mk.sem),matkul_id:id}),$A({action:'get_mahasiswa',semester:String(mk.sem)})]);
+  if(!ar.success||!mr.success){c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal memuat</div>';return}
+  const st=mr.data,ab=ar.data;
+  let tH=0,tI=0,tS=0;ab.forEach(r=>{if(r.status==='hadir')tH++;else if(r.status==='izin')tI++;else if(r.status==='sakit')tS++});
+  let h=`<div class="rekap-grid"><div class="rekap-box rh"><div class="rn">${tH}</div><div class="rl">Hadir</div></div><div class="rekap-box ri"><div class="rn">${tI}</div><div class="rl">Izin</div></div><div class="rekap-box rs"><div class="rn">${tS}</div><div class="rl">Sakit</div></div><div class="rekap-box ra"><div class="rn">${st.length-tH-tI-tS>0?st.length-tH-tI-tS:0}</div><div class="rl">Blm Absen</div></div></div>
+    <div class="table-wrap"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>H</th><th>I</th><th>S</th><th>%</th></tr></thead><tbody>`;
+  st.forEach((m,i)=>{const rc=ab.filter(r=>r.nim===m.nim);let mH=0,mI=0,mS=0;rc.forEach(r=>{if(r.status==='hadir')mH++;else if(r.status==='izin')mI++;else if(r.status==='sakit')mS++});const tot=mH+mI+mS,prs=tot>0?Math.round((mH/tot)*100):0;const pc=prs>=75?'var(--ok)':prs>=50?'var(--wn)':'var(--er)';h+=`<tr><td>${i+1}</td><td style="font-size:.82em;font-weight:600">${m.nim}</td><td>${m.nama}</td><td style="text-align:center;font-weight:700;color:var(--ok)">${mH}</td><td style="text-align:center;font-weight:700;color:var(--wn)">${mI}</td><td style="text-align:center;font-weight:700;color:var(--in)">${mS}</td><td style="text-align:center;font-weight:800;color:${pc}">${prs}%</td></tr>`});
+  h+='</tbody></table></div><div class="info-box ib-wn" style="margin-top:14px"><i class="fa-solid fa-circle-exclamation"></i>Kehadiran di bawah 75% berisiko tidak dapat mengikuti UAS</div>';
+  c.innerHTML=h;
+}
 
-async function saveAssignMK(){const dsnId=document.getElementById('assignDsnId').value;if(!dsnId){NT('Error!','e');return}const sel=[];document.querySelectorAll('#mkGrid input[type=checkbox]:checked').forEach(chk=>sel.push(chk.value));SL('Menyimpan assignment...');const r=await $A({action:'assign_mk',dosen_id:dsnId,mk_ids:JSON.stringify(sel)});HL();if(r.success){CM('mdAssign');admLoadDsn();NT('✅ '+r.message,'o')}else NT(r.message||'Gagal','e')}
+async function dsnLoadInput(){
+  const id=document.getElementById('selDInp')?.value,c=document.getElementById('dInpContent');
+  if(!c)return;if(!id){c.innerHTML='';return}
+  c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4em;color:var(--ruby)"></i></div>';
+  const mk=getMK(id);
+  const[mr,tr]=await Promise.all([$A({action:'get_mahasiswa',semester:String(mk.sem)}),$A({action:'get_today_absensi',matkul_id:id})]);
+  if(!mr.success){c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal</div>';return}
+  const td=tr.success?tr.data:[];
+  let h=`<div class="mk-selected-box" style="margin-bottom:14px"><div class="msb-name">${mk.mk}</div><div class="msb-meta"><span><i class="fa-solid fa-calendar-day"></i>${mk.hari}</span><span><i class="fa-solid fa-clock"></i>${mk.jam}</span><span><i class="fa-solid fa-users"></i>Semester ${mk.sem}</span></div></div>
+    <div class="info-box ib-wn" style="margin-bottom:14px"><i class="fa-solid fa-circle-info"></i>Set status kehadiran lalu klik <strong>Simpan Semua</strong></div>
+    <div class="table-wrap"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Status Kehadiran</th></tr></thead><tbody>`;
+  mr.data.forEach((m,i)=>{const ex=td.find(r=>r.nim===m.nim),cur=ex?ex.status:'';h+=`<tr><td>${i+1}</td><td style="font-size:.82em">${m.nim}</td><td>${m.nama}</td><td>${ex?`<span class="badge b-ok"><i class="fa-solid fa-check"></i>${cur.toUpperCase()}</span>`:`<select class="fc no-icon" id="inp_${m.nim}" style="padding:8px 12px;font-size:.82em;max-width:160px"><option value="">—</option><option value="hadir">✅ Hadir</option><option value="izin">📋 Izin</option><option value="sakit">🏥 Sakit</option><option value="alpha">❌ Alpha</option></select>`}</td></tr>`});
+  h+=`</tbody></table></div><div class="btn-group" style="margin-top:16px"><button class="btn btn-ruby" onclick="dsnSaveInput('${id}',${mk.sem})"><i class="fa-solid fa-floppy-disk"></i> Simpan Semua</button><button class="btn btn-ok btn-sm" onclick="dsnSetAll('hadir')"><i class="fa-solid fa-check-double"></i> Semua Hadir</button></div>`;
+  c.innerHTML=h;
+}
 
-// --- REKAP ADMIN ---
-function admUpdRkMK(){const sem=document.getElementById('rkS').value,sel=document.getElementById('rkM');sel.innerHTML='<option value="">-- Pilih MK --</option>';if(sem&&JDW[sem])JDW[sem].forEach(j=>sel.innerHTML+=`<option value="${j.id}">${j.mk}</option>`)}
+function dsnSetAll(st){document.querySelectorAll('select[id^="inp_"]').forEach(s=>{if(!s.disabled)s.value=st});NT('Semua diset '+st.toUpperCase(),'inf')}
 
-async function admLdRkp(){const sem=document.getElementById('rkS').value,mkId=document.getElementById('rkM').value,c=document.getElementById('rkR');if(!sem||!mkId){NT('Pilih Semester & MK!','e');return}c.innerHTML='⏳ Memuat...';const mk=getMK(mkId);const[ar,mr]=await Promise.all([$A({action:'get_rekap',semester:sem,matkul_id:mkId}),$A({action:'get_mahasiswa',semester:sem})]);if(!ar.success||!mr.success){c.innerHTML='Gagal';return}const st=mr.data,ab=ar.data;let tH=0,tI2=0,tS=0,tA=0;ab.forEach(r=>{if(r.status==='hadir')tH++;else if(r.status==='izin')tI2++;else if(r.status==='sakit')tS++;else tA++});let h=`<h4 style="margin:12px 0 6px">${mk.mk}</h4><p style="font-size:.82em;color:var(--t3);margin-bottom:12px">${mk.hari}, ${mk.jam} | ${mk.sks} SKS</p><div class="rgrid"><div class="rbox rh"><div class="rnum">${tH}</div><div class="rlbl">Hadir</div></div><div class="rbox ri"><div class="rnum">${tI2}</div><div class="rlbl">Izin</div></div><div class="rbox rs"><div class="rnum">${tS}</div><div class="rlbl">Sakit</div></div><div class="rbox ra"><div class="rnum">${tA}</div><div class="rlbl">Alpha</div></div></div><div class="tw"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>H</th><th>I</th><th>S</th><th>A</th><th>%</th></tr></thead><tbody>`;st.forEach((m,i)=>{const rc=ab.filter(r=>r.nim===m.nim);let mH=0,mI=0,mS=0,mA=0;rc.forEach(r=>{if(r.status==='hadir')mH++;else if(r.status==='izin')mI++;else if(r.status==='sakit')mS++;else mA++});const tot=mH+mI+mS+mA,prs=tot>0?Math.round((mH/tot)*100):0,pc=prs>=75?'var(--ok)':prs>=50?'var(--wn)':'var(--er)';h+=`<tr><td>${i+1}</td><td style="font-size:.82em">${m.nim}</td><td>${m.nama}</td><td style="text-align:center;font-weight:700;color:var(--ok)">${mH}</td><td style="text-align:center;font-weight:700;color:var(--wn)">${mI}</td><td style="text-align:center;font-weight:700;color:var(--in)">${mS}</td><td style="text-align:center;font-weight:700;color:var(--er)">${mA}</td><td style="text-align:center;font-weight:800;color:${pc}">${prs}%</td></tr>`});h+='</tbody></table></div><div class="ibox ylw" style="margin-top:10px">⚠️ Kehadiran &lt;75% tidak bisa UAS</div>';c.innerHTML=h}
+async function dsnSaveInput(mkId,sem){
+  SL('Menyimpan...');
+  const mr=await $A({action:'get_mahasiswa',semester:String(sem)});
+  if(!mr.success){HL();NT('Gagal','er');return}
+  const batch=[];mr.data.forEach(m=>{const sel=document.getElementById('inp_'+m.nim);if(sel?.value)batch.push({nim:m.nim,nama:m.nama,semester:String(sem),matkul_id:mkId,pertemuan:'',status:sel.value})});
+  if(!batch.length){HL();NT('Tidak ada data baru untuk disimpan','er');return}
+  const r=await $A({action:'submit_absensi_batch',data:JSON.stringify(batch)});
+  HL();if(r.success){NT(r.message,'ok');dsnLoadInput()}else NT(r.message||'Gagal','er');
+}
 
-// --- ADMIN SETTING ---
-async function admChPw(){const o=document.getElementById('aPwO').value,n=document.getElementById('aPwN').value;if(!o||!n){NT('Lengkapi!','e');return}if(n.length<4){NT('Min 4 karakter!','e');return}SL('...');const r=await $A({action:'change_password_admin',old_password:o,new_password:n});HL();if(r.success){document.getElementById('aPwO').value='';document.getElementById('aPwN').value='';NT(r.message,'o')}else NT(r.message,'e')}
-async function admReset(){if(!confirm('⚠️ HAPUS SEMUA DATA ABSENSI?\nTidak bisa dibatalkan!'))return;if(!confirm('YAKIN?'))return;SL('...');const r=await $A({action:'reset_absensi'});HL();if(r.success){NT(r.message,'o');initAdmDash()}else NT(r.message,'e')}
+// ════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════
+function buildAdm() {
+  document.getElementById('navBar').innerHTML=`
+    <button class="nav-item active" onclick="GP('aDash',this)"><i class="fa-solid fa-gauge-high"></i><span class="nav-text">Dashboard</span></button>
+    <button class="nav-item" onclick="GP('aPend',this)"><i class="fa-solid fa-user-clock"></i><span class="nav-text">Pending</span><span class="nav-badge" id="pBadge" style="display:none">0</span></button>
+    <button class="nav-item" onclick="GP('aMhs',this)"><i class="fa-solid fa-users"></i><span class="nav-text">Mahasiswa</span></button>
+    <button class="nav-item" onclick="GP('aDsn',this)"><i class="fa-solid fa-chalkboard-user"></i><span class="nav-text">Dosen</span></button>
+    <button class="nav-item" onclick="GP('aRkp',this)"><i class="fa-solid fa-chart-bar"></i><span class="nav-text">Rekap</span></button>
+    <button class="nav-item" onclick="GP('aJdw',this)"><i class="fa-solid fa-calendar-days"></i><span class="nav-text">Jadwal</span></button>
+    <button class="nav-item" onclick="GP('aSet',this)"><i class="fa-solid fa-gear"></i><span class="nav-text">Setting</span></button>`;
 
-// ================================================================
+  document.getElementById('mainContent').innerHTML=`
+    <div id="pg-aDash" class="page active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="hero-time" data-clock>--:--:--</div>
+          <div class="hero-date" data-date></div>
+          <div class="hero-greeting" style="margin-top:8px">Panel Administrator · STAI Al Musdariyah</div>
+        </div>
+      </div>
+      <div class="stat-grid" id="admStatGrid"></div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-gold"><i class="fa-solid fa-bolt"></i></div>Aktivitas Absensi Hari Ini</div></div>
+        <div class="card-body" id="admTodayContent"></div>
+      </div>
+    </div>
+
+    <div id="pg-aPend" class="page">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-wn"><i class="fa-solid fa-user-clock"></i></div>Pendaftaran Menunggu Persetujuan</div></div>
+        <div class="card-body" id="pendContent"></div>
+      </div>
+    </div>
+
+    <div id="pg-aMhs" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="ch-icon ch-ruby"><i class="fa-solid fa-users"></i></div>Kelola Mahasiswa</div>
+          <div class="btn-group" style="margin:0">
+            <button class="btn btn-ruby btn-sm" onclick="openAddMhs()"><i class="fa-solid fa-plus"></i> Tambah</button>
+            <button class="btn btn-ghost btn-sm" onclick="admRstAllPw()"><i class="fa-solid fa-key"></i> Reset PW</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="fg" style="max-width:200px;margin-bottom:0"><label>Semester</label><div class="input-wrap"><select class="fc" id="admSemFilter" onchange="admLoadMhs()" style="padding-left:42px"><option value="5">Semester 5</option><option value="7">Semester 7</option></select><i class="fa-solid fa-layer-group input-icon"></i></div></div>
+          <div id="mhsTableWrap" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pg-aDsn" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="ch-icon ch-in"><i class="fa-solid fa-chalkboard-user"></i></div>Kelola Dosen & Assign Mata Kuliah</div>
+          <button class="btn btn-ruby btn-sm" onclick="openAddDsn()"><i class="fa-solid fa-plus"></i> Tambah</button>
+        </div>
+        <div class="card-body">
+          <div class="info-box ib-ok" style="margin-bottom:14px"><i class="fa-solid fa-circle-info"></i>Klik tombol <strong>Assign MK</strong> untuk memilih mata kuliah yang diampu setiap dosen.</div>
+          <div id="dsnTableWrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pg-aRkp" class="page">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-pp"><i class="fa-solid fa-chart-bar"></i></div>Rekap Absensi</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="fg"><label>Semester</label><div class="input-wrap"><select class="fc" id="rkSem" onchange="admUpdRkMK()" style="padding-left:42px"><option value="">— Pilih —</option><option value="5">Semester 5</option><option value="7">Semester 7</option></select><i class="fa-solid fa-layer-group input-icon"></i></div></div>
+            <div class="fg"><label>Mata Kuliah</label><div class="input-wrap"><select class="fc" id="rkMK" style="padding-left:42px"><option value="">— Pilih —</option></select><i class="fa-solid fa-book-open input-icon"></i></div></div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-ruby" onclick="admLoadRekap()"><i class="fa-solid fa-magnifying-glass-chart"></i> Tampilkan Rekap</button>
+            <button class="btn btn-ghost" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak</button>
+          </div>
+          <div id="rkContent" style="margin-top:18px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pg-aJdw" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="ch-icon ch-gold"><i class="fa-solid fa-calendar-days"></i></div>Jadwal Kuliah</div>
+          <div class="btn-group" style="margin:0"><button class="btn btn-ruby btn-sm" onclick="renderJdw(5)">Sem 5</button><button class="btn btn-ghost btn-sm" onclick="renderJdw(7)">Sem 7</button></div>
+        </div>
+        <div class="card-body"><div id="jdwContainer"></div></div>
+      </div>
+    </div>
+
+    <div id="pg-aSet" class="page">
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-pp"><i class="fa-solid fa-key"></i></div>Ganti Password Admin</div></div>
+        <div class="card-body" style="max-width:400px">
+          <div class="fg"><label>Password Lama</label><div class="input-wrap"><input type="password" class="fc" id="aPwOld"><i class="fa-solid fa-lock input-icon"></i></div></div>
+          <div class="fg"><label>Password Baru</label><div class="input-wrap"><input type="password" class="fc" id="aPwNew" placeholder="Min 4 karakter"><i class="fa-solid fa-lock-open input-icon"></i></div></div>
+          <button class="btn btn-ruby" onclick="admChangePw()"><i class="fa-solid fa-floppy-disk"></i> Simpan Password</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title"><div class="ch-icon ch-er"><i class="fa-solid fa-trash-can"></i></div>Reset Data Absensi</div></div>
+        <div class="card-body">
+          <div class="info-box ib-er" style="margin-bottom:14px"><i class="fa-solid fa-triangle-exclamation"></i>Menghapus SEMUA data absensi. Tindakan ini tidak dapat dibatalkan. Data mahasiswa dan dosen tetap aman.</div>
+          <button class="btn btn-danger btn-sm" onclick="admResetAbsensi()"><i class="fa-solid fa-trash-can"></i> Reset Semua Data Absensi</button>
+        </div>
+      </div>
+    </div>`;
+
+  initAdmDash(); loadPending(); renderJdw(5);
+}
+
+async function initAdmDash(){
+  SL('Memuat data...');
+  const res=await $A({action:'get_stats'});HL();
+  if(res.success){
+    const d=res.data;
+    const sg=document.getElementById('admStatGrid');
+    if(sg)sg.innerHTML=`
+      <div class="stat-card sc-ruby"><div class="sc-icon"><i class="fa-solid fa-users"></i></div><div class="sc-num">${d.mahasiswa}</div><div class="sc-lbl">Mahasiswa Aktif</div></div>
+      <div class="stat-card sc-ok"><div class="sc-icon"><i class="fa-solid fa-chalkboard-user"></i></div><div class="sc-num">${d.dosen}</div><div class="sc-lbl">Dosen</div></div>
+      <div class="stat-card sc-gold"><div class="sc-icon"><i class="fa-solid fa-clipboard-check"></i></div><div class="sc-num">${d.total_absensi}</div><div class="sc-lbl">Total Absensi</div></div>
+      <div class="stat-card sc-wn"><div class="sc-icon"><i class="fa-solid fa-user-clock"></i></div><div class="sc-num">${d.mahasiswa_pending}</div><div class="sc-lbl">Pending Approval</div></div>`;
+    if(d.mahasiswa_pending>0){const pb=document.getElementById('pBadge');if(pb){pb.style.display='inline-block';pb.textContent=d.mahasiswa_pending}}
+  }
+  const tc=document.getElementById('admTodayContent');if(!tc)return;
+  const td=today();let h='',found=false;
+  [5,7].forEach(sem=>JDW[sem].filter(j=>j.hari===td).forEach(j=>{found=true;h+=`<div class="schedule-item today"><div class="schedule-dot active"></div><div class="schedule-content"><div class="schedule-name">${j.mk}</div><div class="schedule-meta"><span><i class="fa-solid fa-clock"></i>${j.jam}</span><span><i class="fa-solid fa-layer-group"></i>Sem ${sem}</span></div></div><span class="sks-badge">${j.sks} SKS</span></div>`}));
+  tc.innerHTML=found?h:`<div class="empty-state"><i class="fa-solid fa-calendar-xmark"></i><h4>Tidak Ada Jadwal Hari Ini</h4><p>Hari ini (${td}) tidak ada perkuliahan yang terjadwal</p></div>`;
+}
+
+async function loadPending(){
+  const c=document.getElementById('pendContent');if(!c)return;
+  c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4em;color:var(--ruby)"></i></div>';
+  const r=await $A({action:'get_pending_mhs'});
+  if(!r.success){c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal memuat</div>';return}
+  if(!r.data.length){c.innerHTML='<div class="empty-state"><i class="fa-solid fa-circle-check" style="color:var(--ok)"></i><h4>Semua Sudah Diproses</h4><p>Tidak ada pendaftaran yang menunggu</p></div>';const pb=document.getElementById('pBadge');if(pb)pb.style.display='none';return}
+  const pb=document.getElementById('pBadge');if(pb){pb.style.display='inline-block';pb.textContent=r.total}
+  let h=`<div class="info-box ib-wn" style="margin-bottom:16px"><i class="fa-solid fa-user-clock"></i><strong>${r.total}</strong> mahasiswa menunggu persetujuan akun</div>`;
+  r.data.forEach(m=>{h+=`<div class="pending-item"><div class="pending-avatar">${initials(m.nama)}</div><div class="pending-info"><div class="pi-name">${m.nama}</div><div class="pi-meta"><span><i class="fa-solid fa-hashtag"></i>${m.nim}</span><span><i class="fa-solid fa-layer-group"></i>Semester ${m.semester}</span>${m.hp?`<span><i class="fa-solid fa-phone"></i>${m.hp}</span>`:''}</div></div><div class="pending-actions"><button class="btn btn-ok btn-xs" onclick="doApprove('${m.nim}','${m.nama.replace(/'/g,"\\'")}')"><i class="fa-solid fa-check"></i> Setujui</button><button class="btn btn-danger btn-xs" onclick="doReject('${m.nim}','${m.nama.replace(/'/g,"\\'")}')"><i class="fa-solid fa-xmark"></i> Tolak</button></div></div>`});
+  c.innerHTML=h;
+}
+
+async function doApprove(nim,nama){if(!confirm(`Setujui akun mahasiswa:\n${nama} (${nim})?`))return;SL('Memproses...');const r=await $A({action:'approve_mhs',nim});HL();if(r.success){NT(r.message,'ok');loadPending();initAdmDash();loadLoginData()}else NT(r.message,'er')}
+async function doReject(nim,nama){if(!confirm(`Tolak pendaftaran:\n${nama} (${nim})?\n\nMahasiswa tidak bisa login.`))return;SL('Memproses...');const r=await $A({action:'reject_mhs',nim});HL();if(r.success){NT(r.message,'ok');loadPending();initAdmDash()}else NT(r.message,'er')}
+
+async function admLoadMhs(){
+  const sem=document.getElementById('admSemFilter')?.value||'5';
+  const c=document.getElementById('mhsTableWrap');
+  c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4em;color:var(--ruby)"></i></div>';
+  const res=await $A({action:'get_mahasiswa',semester:sem});
+  if(!res.success){c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal</div>';return}
+  if(!res.data.length){c.innerHTML='<div class="empty-state"><i class="fa-solid fa-inbox"></i><h4>Belum Ada Mahasiswa</h4><p>Tambahkan mahasiswa atau tunggu registrasi</p></div>';return}
+  let h='<div class="table-wrap"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>HP</th><th>Aksi</th></tr></thead><tbody>';
+  res.data.forEach((m,i)=>{h+=`<tr><td>${i+1}</td><td><span style="font-family:monospace;font-size:.82em;font-weight:700">${m.nim}</span></td><td>${m.nama}</td><td>${m.hp||'—'}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn btn-ghost btn-xs" onclick="openEditMhs('${m.nim}','${m.nama.replace(/'/g,"\\'")}','${sem}','${m.hp||''}')"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-xs" onclick="admDelMhs('${m.nim}','${m.nama.replace(/'/g,"\\'")}')"><i class="fa-solid fa-trash"></i></button><button class="btn btn-xs" style="background:var(--pp-bg);color:var(--pp)" onclick="admRstOnePw('mhs','${m.nim}','${m.nama.replace(/'/g,"\\'")}')"><i class="fa-solid fa-key"></i></button></div></td></tr>`});
+  h+=`</tbody></table></div><div style="margin-top:8px;font-size:.76em;color:var(--ink-pale)">Total ${res.data.length} mahasiswa aktif</div>`;
+  c.innerHTML=h;
+}
+
+function openAddMhs(){document.getElementById('mhsMode').value='add';document.getElementById('mdMhsTitle').textContent='Tambah Mahasiswa';['mhsNim','mhsNama','mhsHp'].forEach(id=>document.getElementById(id).value='');document.getElementById('mhsNim').disabled=false;document.getElementById('mhsPw').value='123456';document.getElementById('mhsPwWrap').style.display='block';document.getElementById('mhsSem').value=document.getElementById('admSemFilter')?.value||'5';OM('mdMhs')}
+function openEditMhs(nim,nama,sem,hp){document.getElementById('mhsMode').value='edit';document.getElementById('mdMhsTitle').textContent='Edit Mahasiswa';document.getElementById('mhsNim').value=nim;document.getElementById('mhsNim').disabled=true;document.getElementById('mhsNama').value=nama;document.getElementById('mhsSem').value=sem;document.getElementById('mhsHp').value=hp;document.getElementById('mhsPwWrap').style.display='none';OM('mdMhs')}
+
+async function saveMhs(){const mode=document.getElementById('mhsMode').value;const nim=document.getElementById('mhsNim').value.trim(),nama=document.getElementById('mhsNama').value.trim();if(!nim||!nama){NT('NIM dan Nama wajib!','er');return}SL('Menyimpan...');let r;if(mode==='add')r=await $A({action:'add_mahasiswa',nim,nama,semester:document.getElementById('mhsSem').value,hp:document.getElementById('mhsHp').value.trim(),password:document.getElementById('mhsPw').value.trim()||'123456'});else r=await $A({action:'edit_mahasiswa',nim,nama,semester:document.getElementById('mhsSem').value,hp:document.getElementById('mhsHp').value.trim()});HL();if(r.success){CM('mdMhs');admLoadMhs();loadLoginData();NT(r.message,'ok')}else NT(r.message,'er')}
+async function admDelMhs(nim,nama){if(!confirm(`Hapus mahasiswa:\n${nama} (${nim})?`))return;SL('Menghapus...');const r=await $A({action:'delete_mahasiswa',nim});HL();if(r.success){admLoadMhs();loadLoginData();NT(r.message,'ok')}else NT(r.message,'er')}
+async function admRstAllPw(){const sem=document.getElementById('admSemFilter')?.value||'5';if(!confirm(`Reset SEMUA password mahasiswa Semester ${sem} ke 123456?`))return;SL('Mereset...');const mr=await $A({action:'get_mahasiswa',semester:sem});if(mr.success)for(const m of mr.data)await $A({action:'reset_password_mhs',nim:m.nim});HL();NT('Semua password direset ke 123456','ok')}
+async function admRstOnePw(type,id,nama){if(!confirm(`Reset password ${nama}?`))return;SL('...');let r;if(type==='mhs')r=await $A({action:'reset_password_mhs',nim:id});else r=await $A({action:'reset_password_dosen',id});HL();NT(r.success?r.message:'Gagal',r.success?'ok':'er')}
+
+async function admLoadDsn(){
+  const c=document.getElementById('dsnTableWrap');
+  c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4em;color:var(--ruby)"></i></div>';
+  const r=await $A({action:'get_dosen'});
+  if(!r.success){c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal</div>';return}
+  if(!r.data.length){c.innerHTML='<div class="empty-state"><i class="fa-solid fa-inbox"></i><h4>Belum Ada Dosen</h4></div>';return}
+  let h='<div class="table-wrap"><table><thead><tr><th>ID</th><th>Nama</th><th>HP</th><th>MK Diampu</th><th>Aksi</th></tr></thead><tbody>';
+  r.data.forEach(d=>{const mkBadges=d.mkIds?.length?d.mkIds.map(id=>{const mk=getMK(id);return mk?`<span class="badge b-ok" style="margin:2px;font-size:.68em">${mk.mk.substring(0,16)}${mk.mk.length>16?'…':''}</span>`:''}).join(''):'<span class="badge b-al">Belum assigned</span>';h+=`<tr><td><strong>${d.id}</strong></td><td>${d.nama}</td><td>${d.hp||'—'}</td><td style="max-width:220px">${mkBadges}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn btn-info btn-xs" onclick='openAssign("${d.id}","${d.nama.replace(/"/g,'\\"')}",${JSON.stringify(d.mkIds||[])})' title="Assign MK"><i class="fa-solid fa-book"></i> Assign MK</button><button class="btn btn-ghost btn-xs" onclick="openEditDsn('${d.id}','${d.nama.replace(/'/g,"\\'")}','${d.hp||''}')"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-xs" onclick="admDelDsn('${d.id}','${d.nama.replace(/'/g,"\\'")}')"><i class="fa-solid fa-trash"></i></button><button class="btn btn-xs" style="background:var(--pp-bg);color:var(--pp)" onclick="admRstOnePw('dsn','${d.id}','${d.nama.replace(/'/g,"\\'")}')"><i class="fa-solid fa-key"></i></button></div></td></tr>`});
+  h+='</tbody></table></div>';c.innerHTML=h;
+}
+
+function openAddDsn(){document.getElementById('dsnMode').value='add';document.getElementById('mdDsnTitle').textContent='Tambah Dosen';['dsnId','dsnNama','dsnHp'].forEach(id=>document.getElementById(id).value='');document.getElementById('dsnId').disabled=false;document.getElementById('dsnPw').value='dosen123';document.getElementById('dsnPwWrap').style.display='block';OM('mdDsn')}
+function openEditDsn(id,nama,hp){document.getElementById('dsnMode').value='edit';document.getElementById('mdDsnTitle').textContent='Edit Dosen';document.getElementById('dsnId').value=id;document.getElementById('dsnId').disabled=true;document.getElementById('dsnNama').value=nama;document.getElementById('dsnHp').value=hp;document.getElementById('dsnPwWrap').style.display='none';OM('mdDsn')}
+async function saveDsn(){const mode=document.getElementById('dsnMode').value;const id=document.getElementById('dsnId').value.trim(),nama=document.getElementById('dsnNama').value.trim();if(!id||!nama){NT('ID dan Nama wajib!','er');return}SL('Menyimpan...');let r;if(mode==='add')r=await $A({action:'add_dosen',id,nama,hp:document.getElementById('dsnHp').value.trim(),password:document.getElementById('dsnPw').value.trim()||'dosen123'});else r=await $A({action:'edit_dosen',id,nama,hp:document.getElementById('dsnHp').value.trim()});HL();if(r.success){CM('mdDsn');admLoadDsn();loadLoginData();NT(r.message,'ok')}else NT(r.message,'er')}
+async function admDelDsn(id,nama){if(!confirm(`Hapus dosen:\n${nama} (${id})?`))return;SL('...');const r=await $A({action:'delete_dosen',id});HL();if(r.success){admLoadDsn();loadLoginData();NT(r.message,'ok')}else NT(r.message,'er')}
+
+function openAssign(dsnId,dsnNama,curIds){
+  document.getElementById('assignDsnId').value=dsnId;
+  document.getElementById('assignDsnNama').textContent=dsnNama;
+  document.getElementById('mdAssignTitle').textContent=`Assign MK — ${dsnNama}`;
+  const g=document.getElementById('mkGrid');
+  let h='';
+  [5,7].forEach(sem=>{h+=`<div class="sem-sep"><i class="fa-solid fa-layer-group"></i> Semester ${sem} Non Reguler</div>`;JDW[sem].forEach(j=>{const ck=curIds.includes(j.id);h+=`<label class="mk-assign-item ${ck?'checked':''}" id="mki-${j.id}" onclick="toggleMKItem('${j.id}',this)"><input type="checkbox" id="chk-${j.id}" value="${j.id}" ${ck?'checked':''}><div><div class="mk-n">${j.mk}</div><div class="mk-d"><i class="fa-solid fa-calendar-day" style="color:var(--ruby)"></i> ${j.hari} · ${j.jam} · ${j.sks} SKS</div></div></label>`})});
+  g.innerHTML=h;OM('mdAssign');
+}
+
+function toggleMKItem(id,el){const chk=document.getElementById('chk-'+id);if(event.target!==chk)chk.checked=!chk.checked;el.classList.toggle('checked',chk.checked)}
+function chkAll(v){document.querySelectorAll('#mkGrid input[type=checkbox]').forEach(c=>{c.checked=v;c.closest('.mk-assign-item')?.classList.toggle('checked',v)})}
+
+async function saveAssign(){const id=document.getElementById('assignDsnId').value;if(!id){NT('Error','er');return}const sel=[];document.querySelectorAll('#mkGrid input[type=checkbox]:checked').forEach(c=>sel.push(c.value));SL('Menyimpan...');const r=await $A({action:'assign_mk',dosen_id:id,mk_ids:JSON.stringify(sel)});HL();if(r.success){CM('mdAssign');admLoadDsn();NT(r.message,'ok')}else NT(r.message||'Gagal','er')}
+
+function admUpdRkMK(){const sem=document.getElementById('rkSem').value,sel=document.getElementById('rkMK');sel.innerHTML='<option value="">— Pilih MK —</option>';if(sem&&JDW[sem])JDW[sem].forEach(j=>sel.innerHTML+=`<option value="${j.id}">${j.mk}</option>`)}
+
+async function admLoadRekap(){
+  const sem=document.getElementById('rkSem').value,mkId=document.getElementById('rkMK').value,c=document.getElementById('rkContent');
+  if(!sem||!mkId){NT('Pilih Semester dan Mata Kuliah','er');return}
+  c.innerHTML='<div style="text-align:center;padding:24px;color:var(--ink-pale)"><i class="fa-solid fa-spinner fa-spin" style="font-size:1.4em;color:var(--ruby)"></i></div>';
+  const mk=getMK(mkId);
+  const[ar,mr]=await Promise.all([$A({action:'get_rekap',semester:sem,matkul_id:mkId}),$A({action:'get_mahasiswa',semester:sem})]);
+  if(!ar.success||!mr.success){c.innerHTML='<div class="info-box ib-er"><i class="fa-solid fa-triangle-exclamation"></i>Gagal</div>';return}
+  const st=mr.data,ab=ar.data;let tH=0,tI=0,tS=0,tA=0;ab.forEach(r=>{if(r.status==='hadir')tH++;else if(r.status==='izin')tI++;else if(r.status==='sakit')tS++;else tA++});
+  let h=`<div style="background:var(--ruby-pale);border:1px solid var(--ruby-soft);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px"><div style="font-weight:800;color:var(--ruby-dark);font-size:.9em">${mk.mk}</div><div style="font-size:.78em;color:var(--ink-soft);margin-top:3px;display:flex;gap:12px;flex-wrap:wrap"><span><i class="fa-solid fa-calendar-day" style="color:var(--ruby)"></i>${mk.hari}</span><span><i class="fa-solid fa-clock" style="color:var(--ruby)"></i>${mk.jam}</span><span><i class="fa-solid fa-graduation-cap" style="color:var(--ruby)"></i>${mk.sks} SKS</span></div></div>
+  <div class="rekap-grid"><div class="rekap-box rh"><div class="rn">${tH}</div><div class="rl">Hadir</div></div><div class="rekap-box ri"><div class="rn">${tI}</div><div class="rl">Izin</div></div><div class="rekap-box rs"><div class="rn">${tS}</div><div class="rl">Sakit</div></div><div class="rekap-box ra"><div class="rn">${tA}</div><div class="rl">Alpha</div></div></div>
+  <div class="table-wrap"><table><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>H</th><th>I</th><th>S</th><th>A</th><th>Hadir %</th></tr></thead><tbody>`;
+  st.forEach((m,i)=>{const rc=ab.filter(r=>r.nim===m.nim);let mH=0,mI=0,mS=0,mA=0;rc.forEach(r=>{if(r.status==='hadir')mH++;else if(r.status==='izin')mI++;else if(r.status==='sakit')mS++;else mA++});const tot=mH+mI+mS+mA,prs=tot>0?Math.round((mH/tot)*100):0,pc=prs>=75?'var(--ok)':prs>=50?'var(--wn)':'var(--er)';h+=`<tr><td>${i+1}</td><td><span style="font-family:monospace;font-size:.82em">${m.nim}</span></td><td>${m.nama}</td><td style="text-align:center;font-weight:700;color:var(--ok)">${mH}</td><td style="text-align:center;font-weight:700;color:var(--wn)">${mI}</td><td style="text-align:center;font-weight:700;color:var(--in)">${mS}</td><td style="text-align:center;font-weight:700;color:var(--er)">${mA}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:6px;background:var(--border);border-radius:99px;overflow:hidden"><div style="width:${prs}%;height:100%;background:${pc};border-radius:99px;transition:width .6s"></div></div><span style="font-weight:800;font-size:.82em;color:${pc};min-width:36px">${prs}%</span></div></td></tr>`});
+  h+=`</tbody></table></div><div class="info-box ib-wn" style="margin-top:14px"><i class="fa-solid fa-circle-exclamation"></i>Mahasiswa dengan kehadiran &lt;75% berisiko tidak dapat mengikuti UAS</div>`;
+  c.innerHTML=h;
+}
+
+async function admChangePw(){const o=document.getElementById('aPwOld').value,n=document.getElementById('aPwNew').value;if(!o||!n){NT('Lengkapi semua field','er');return}if(n.length<4){NT('Min 4 karakter','er');return}SL('...');const r=await $A({action:'change_password_admin',old_password:o,new_password:n});HL();if(r.success){document.getElementById('aPwOld').value='';document.getElementById('aPwNew').value='';NT(r.message,'ok')}else NT(r.message,'er')}
+async function admResetAbsensi(){if(!confirm('⚠️ HAPUS SEMUA DATA ABSENSI?\n\nTindakan ini TIDAK BISA DIBATALKAN!'))return;if(!confirm('Konfirmasi: YAKIN ingin mereset semua absensi?'))return;SL('Mereset...');const r=await $A({action:'reset_absensi'});HL();if(r.success){NT(r.message,'ok');initAdmDash()}else NT(r.message||'Gagal','er')}
+
+// ═══════════════════
 // INIT
-// ================================================================
+// ═══════════════════
 loadLoginData();
 </script>
 </body>
